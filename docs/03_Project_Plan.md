@@ -1,7 +1,5 @@
 # 3. Project Management Plan
 
-> Replace "Member A–D" with your team's names. Dates assume a 6-week project; shift them to your calendar.
-
 ## 3.1 Process model: Scrum (Agile)
 
 **Why Scrum and not Waterfall?** The science side has real uncertainty: we could not know in advance which
@@ -11,11 +9,10 @@ those choices before we had evidence.
 
 | Scrum element | How we used it |
 |---|---|
-| Product owner | Member A (keeps the backlog in priority order) |
-| Scrum master | Member B (runs stand-ups, removes blockers) |
+| Roles | One developer held all three Scrum roles: product owner (keeps the backlog in priority order), Scrum master and developer |
 | Sprint length | 2 weeks, 3 sprints |
-| Ceremonies | Planning (start), 10-min stand-up (3×/week), review + demo, retrospective |
-| Definition of done | Code reviewed, automated test added and passing, works in Chrome and Edge, documented |
+| Ceremonies | Sprint planning, short progress check every few days, review + demo, retrospective |
+| Definition of done | Works in the browser, the whole automated test suite passes, documented |
 
 ## 3.2 Product backlog and sprints
 
@@ -26,6 +23,7 @@ those choices before we had evidence.
 | 3 (wk 5–6) | "Trust the answer" | Vetting checks (8), multi-planet search (5), reports/exports (5), test suite + injection-recovery (5), docs (3) | 26 pts: all 20 automated tests pass |
 
 **Example user stories (with acceptance criteria)**
+
 - *As a student, I want to drop a TESS FITS file so that I can analyse a real star.* AC: PDCSAP flux and target name read; NaNs and flagged points removed; error shown for wrong files.
 - *As a student, I want to know if a dip could be two stars eclipsing so that I don't claim a fake planet.* AC: the EB demo is labelled "Likely eclipsing binary" with the reason shown.
 - *As a developer, I want to run all tests with one command so that I can check the software works.* AC: `node tests/run_tests.js` prints PASS/FAIL per test and a total.
@@ -39,7 +37,7 @@ variability (noise rose to 1,700 ppm). Action: added a robust local-quadratic de
 ```
 1 ExoTransit
 ├── 1.1 Project management: planning, sprint ceremonies, status reports
-├── 1.2 Requirements: stakeholder interviews, SRS, use cases
+├── 1.2 Requirements: stakeholder analysis, SRS, use cases
 ├── 1.3 Design: architecture, UML, UI wireframes
 ├── 1.4 Implementation
 │   ├── 1.4.1 Data ingest (CSV, FITS, cleaning)
@@ -72,11 +70,13 @@ Durations in working days; te = (o + 4m + p) / 6.
 | J | Final review & demo | H, I | 1 | 2 | 3 | 2.0 | 31.5 | 33.5 | 31.5 | 33.5 | **0** |
 
 **Critical path: A → B → D → E → F → G → H → J = 33.5 working days (≈ 6.7 weeks).**
-Any delay in detrending, BLS or vetting delays the whole project, so the strongest programmers were put on those.
+Any delay in detrending, BLS or vetting delays the whole project, so these were scheduled first and given the most time.
 UI (C) and documentation (I) have slack and were run in parallel.
 
 Variance on the critical path = Σ((p−o)/6)² ≈ 3.69 days², σ ≈ 1.92 days. Probability of finishing within 36 days:
 z = (36 − 33.5)/1.92 ≈ 1.30 → about **90%**.
+
+![PERT network: the critical path is shown in red](img/pert.png)
 
 ### Gantt chart (weeks)
 | Activity | W1 | W2 | W3 | W4 | W5 | W6 | W7 |
@@ -97,49 +97,37 @@ z = (36 − 33.5)/1.92 ≈ 1.30 → about **90%**.
 Measured size of delivered code (non-blank lines): application 2,075 LOC + tests 384 LOC = **2.46 KLOC**.
 
 **Basic COCOMO, organic mode** (small team, familiar environment):
-- Effort E = 2.4 × (2.46)^1.05 = **6.2 person-months**
-- Development time D = 2.5 × (6.2)^0.38 = **5.0 months**
-- Average staff = E / D ≈ **1.2 people**
 
-**Discussion.** The real project took a 4-person team about 6 weeks part-time (≈ 4 × 1.5 months × 0.35 FTE ≈ 2.1
-person-months). COCOMO's 1981 calibration over-estimates for small modern projects because we used high-level
-tooling, no third-party integration and heavy code reuse of well-known algorithms. Intermediate COCOMO with
-effort multipliers for high analyst capability (0.86), use of modern tools (0.91) and high product complexity (1.15)
-gives E ≈ 6.2 × 0.86 × 0.91 × 1.15 ≈ 5.6 PM, still above the actual effort, which is normal for student-scale projects.
+- Effort E = 2.4 × (2.459)^1.05 = **6.17 person-months**
+- Development time D = 2.5 × (6.17)^0.38 = **4.99 months**
+- Average staff = E / D ≈ **1.24 people**
 
-**Cost (indicative):** 2.1 actual person-months × ₹35,000 (junior developer month) ≈ **₹73,500**. Infrastructure cost: ₹0
-(runs in the browser, no server, open data).
+**Intermediate COCOMO** (organic: E = 3.2 × KLOC^1.05 × EAF). Cost drivers rated away from nominal: product complexity high (1.15) and use of modern tools high (0.91), so EAF = 1.15 × 0.91 = 1.0465:
+
+- Effort E = 3.2 × (2.459)^1.05 × 1.0465 = **8.61 person-months**
+- Development time D = 2.5 × (8.61)^0.38 = **5.67 months**
+
+**Discussion.** COCOMO was calibrated on large 1970s projects and over-estimates the effort of a small modern program built by one developer with high-level tools and well-known algorithms, so these figures are an upper bound for planning rather than a prediction.
+
+**Cost (indicative):** at ₹35,000 per person-month (junior developer), about **₹2.16 lakh** (basic) to **₹3.01 lakh** (intermediate). Infrastructure cost: ₹0 (runs in the browser, no server, open data).
 
 ## 3.6 Risk register
 
 | ID | Risk | Prob. | Impact | Score | Mitigation | Status |
 |---|---|---|---|---|---|---|
-| R1 | Team lacks astrophysics background | H | M | 6 | Literature study in sprint 1; simulator with known answers to check our understanding | Closed |
+| R1 | Lack of astrophysics background | H | M | 6 | Literature study in sprint 1; simulator with known answers to check our understanding | Closed |
 | R2 | Detrending erases or distorts transits | M | H | 6 | Window ≥ 3× transit duration; robust weights; unit test UT-07 checks depth is kept | Mitigated (local-quadratic method added in sprint 2) |
 | R3 | False positives from eclipsing binaries | H | H | 9 | Odd/even and secondary-eclipse tests; EB demo target as regression test ST-04 | Mitigated |
 | R4 | Over-strict vetting rejects real planets | M | H | 6 | Injection-recovery runs; odd/even threshold raised from 3σ to 4σ after false rejections | Mitigated |
 | R5 | Analysis too slow on 2-min cadence data | M | M | 4 | Phase-binned BLS, strided detrending, async chunks with progress bar; PT-01 | Mitigated (~1 s) |
 | R6 | Real FITS files differ from test files | M | M | 4 | Generic BINTABLE reader using header column definitions; CSV fallback | Open: test on more MAST files |
 | R7 | No internet in lab / dependency breakage | L | H | 3 | Zero external libraries, works from file:// offline | Closed |
-| R8 | Team member unavailable | M | M | 4 | Pair programming on critical-path modules; documented code; shared repository | Monitored |
+| R8 | Developer unavailable (illness, exams) | M | M | 4 | Slack on non-critical work; modular, documented code; everything in Git | Monitored |
 
 Probability/Impact: L=1, M=2, H=3; Score = P × I.
 
-## 3.7 Team roles (RACI)
+## 3.7 Configuration management
 
-| Activity | Member A | Member B | Member C | Member D |
-|---|---|---|---|---|
-| Requirements & SRS | A | R | C | C |
-| Ingest & simulator | C | R | I | A |
-| Detrending & BLS | R | C | A | I |
-| Vetting | A | I | R | C |
-| UI & plots | I | C | C | R/A |
-| Testing | C | A | R | R |
-| Documentation & report | R | C | C | A |
-
-R = Responsible, A = Accountable, C = Consulted, I = Informed.
-
-## 3.8 Configuration management
-- Git repository; `main` is always runnable; features developed on branches and merged after review.
+- Git repository; `main` is always runnable; features developed on branches and merged only when all tests pass.
 - Every merge must keep `node tests/run_tests.js` at 100% passing.
 - Version tags at each sprint review (v0.1, v0.2, v1.0).

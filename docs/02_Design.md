@@ -51,8 +51,7 @@ so each can be tested on its own and swapped out (for example, a different searc
 
 ## 2.3 UML diagrams
 
-Diagrams are written in Mermaid. Paste them into https://mermaid.live (or a Mermaid-enabled
-Markdown viewer) to render and export them as images for the report.
+Diagrams are written in Mermaid, which GitHub renders automatically; the HTML documentation shows them as images.
 
 ### Use case diagram
 ```mermaid

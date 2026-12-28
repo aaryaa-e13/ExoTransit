@@ -1,6 +1,6 @@
 # 1. Software Requirements Specification (SRS)
 
-**Project:** ExoTransit – Exoplanet Transit Detection & Vetting Pipeline
+**Project:** ExoTransit – Exoplanet Transit Detection & Vetting Pipeline  
 **Version:** 1.0 (IEEE 830-style)
 
 ## 1.1 Introduction
@@ -47,11 +47,13 @@ Any modern browser (Chrome, Edge, Firefox) on Windows, macOS or Linux. No server
 works offline. Optional: Node.js 18+ to run the automated tests from the command line.
 
 ### Constraints
+
 - No third-party libraries (portable, auditable, nothing to install).
 - Must handle a full TESS sector at 2-minute cadence (~20,000 points) on a student laptop.
 - Data stays on the user's machine (files are read locally, never uploaded).
 
 ### Assumptions
+
 - Input flux is already corrected for spacecraft systematics (PDCSAP) or is a reasonably clean light curve.
 - Host star is a main-sequence star unless the user enters another radius.
 
@@ -99,6 +101,7 @@ works offline. Optional: Node.js 18+ to run the automated tests from the command
 | UC-7 Run test suite | Developer / reviewer | Opens the test page or runs `node tests/run_tests.js`. |
 
 **UC-4 Run pipeline – main flow**
+
 1. User presses *Run pipeline*.
 2. System validates settings (FR-03); if invalid, shows the problem and stops.
 3. System cleans the data, detrends it and logs the noise level (FR-03, FR-04).

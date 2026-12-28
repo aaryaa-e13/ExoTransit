@@ -1,5 +1,7 @@
 # ExoTransit – Exoplanet Transit Detection & Vetting Pipeline
 
+**Live demo:** https://aaryaa-e13.github.io/ExoTransit/
+
 A browser-based tool that finds exoplanet transits in TESS and Kepler light curves: detrending, Box Least Squares period search, transit fitting and false-positive vetting, with no installation and no external libraries.
 
 ExoTransit finds planets around other stars from their light curves (brightness over time). It reads NASA
@@ -20,11 +22,13 @@ node tests/run_tests.js --ir     # + injection-recovery experiment
 ```
 
 ## Using real NASA data
+
 1. Go to https://mast.stsci.edu (or https://exofop.ipac.caltech.edu/tess/), search a TESS target, e.g. `TOI-270` or `WASP-18`.
 2. Download a light curve file ending in `_lc.fits` (2-minute cadence "SPOC" product).
 3. Drop it on the app. The target name, sector and star radius are read from the file header.
 
 ## Features
+
 - CSV and FITS input (pure-JavaScript FITS reader), NaN / quality-flag cleaning
 - Gap-aware robust detrending (local quadratic or biweight), one-sided outlier clipping
 - Box Least Squares search (~8,000 periods, uniform in frequency) with SDE and peak refinement

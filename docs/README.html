@@ -179,79 +179,17 @@
       margin: 0 0.8em 0.2em -1.6em;
       vertical-align: middle;
     }
-    /* CSS for syntax highlighting */
-    html { -webkit-text-size-adjust: 100%; }
-    pre > code.sourceCode { white-space: pre; position: relative; }
-    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
-    pre > code.sourceCode > span:empty { height: 1.2em; }
-    .sourceCode { overflow: visible; }
-    code.sourceCode > span { color: inherit; text-decoration: inherit; }
-    div.sourceCode { margin: 1em 0; }
-    pre.sourceCode { margin: 0; }
-    @media screen {
-    div.sourceCode { overflow: auto; }
-    }
-    @media print {
-    pre > code.sourceCode { white-space: pre-wrap; }
-    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
-    }
-    pre.numberSource code
-      { counter-reset: source-line 0; }
-    pre.numberSource code > span
-      { position: relative; left: -4em; counter-increment: source-line; }
-    pre.numberSource code > span > a:first-child::before
-      { content: counter(source-line);
-        position: relative; left: -1em; text-align: right; vertical-align: baseline;
-        border: none; display: inline-block;
-        -webkit-touch-callout: none; -webkit-user-select: none;
-        -khtml-user-select: none; -moz-user-select: none;
-        -ms-user-select: none; user-select: none;
-        padding: 0 4px; width: 4em;
-        color: #aaaaaa;
-      }
-    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
-    div.sourceCode
-      {   }
-    @media screen {
-    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
-    }
-    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
-    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
-    code span.at { color: #7d9029; } /* Attribute */
-    code span.bn { color: #40a070; } /* BaseN */
-    code span.bu { color: #008000; } /* BuiltIn */
-    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
-    code span.ch { color: #4070a0; } /* Char */
-    code span.cn { color: #880000; } /* Constant */
-    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
-    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
-    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
-    code span.dt { color: #902000; } /* DataType */
-    code span.dv { color: #40a070; } /* DecVal */
-    code span.er { color: #ff0000; font-weight: bold; } /* Error */
-    code span.ex { } /* Extension */
-    code span.fl { color: #40a070; } /* Float */
-    code span.fu { color: #06287e; } /* Function */
-    code span.im { color: #008000; font-weight: bold; } /* Import */
-    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
-    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
-    code span.op { color: #666666; } /* Operator */
-    code span.ot { color: #007020; } /* Other */
-    code span.pp { color: #bc7a00; } /* Preprocessor */
-    code span.sc { color: #4070a0; } /* SpecialChar */
-    code span.ss { color: #bb6688; } /* SpecialString */
-    code span.st { color: #4070a0; } /* String */
-    code span.va { color: #19177c; } /* Variable */
-    code span.vs { color: #4070a0; } /* VerbatimString */
-    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
   </style>
-    <style type="text/css">body{font:15px/1.55 "Segoe UI",system-ui,sans-serif;max-width:980px;margin:30px auto;padding:0 24px;color:#1b1f2a}
+  <style type="text/css">body{font:15px/1.55 "Segoe UI",system-ui,sans-serif;max-width:980px;margin:30px auto;padding:0 24px;color:#1b1f2a}
   h1{border-bottom:3px solid #ffb03b;padding-bottom:6px;margin-top:48px}h2{margin-top:30px;color:#22306b}
   table{border-collapse:collapse;width:100%;font-size:13.5px;margin:10px 0}th,td{border:1px solid #d9deef;padding:6px 8px;text-align:left;vertical-align:top}
-  th{background:#f1f4ff}pre{background:#0f1430;color:#e6ebff;padding:12px 14px;border-radius:8px;overflow:auto;font-size:12.5px;line-height:1.35}
+  th{background:#f1f4ff}td:first-child,th:first-child{white-space:nowrap}
+  pre{background:#0f1430;color:#e6ebff;padding:12px 14px;border-radius:8px;overflow:auto;font-size:12.5px;line-height:1.35}
   code{font-family:Consolas,ui-monospace,monospace}blockquote{border-left:4px solid #ffb03b;margin:0;padding:4px 14px;background:#fff8ec}
-  nav#TOC{background:#f6f8ff;border:1px solid #dfe4ff;border-radius:10px;padding:10px 20px}
+  nav#TOC{background:#f6f8ff;border:1px solid #dfe4ff;border-radius:10px;padding:10px 20px}nav#TOC a{color:#22306b;text-decoration:none}nav#TOC a:hover{text-decoration:underline}
   header h1.title{border:none;font-size:30px}
+  figure{margin:16px 0;text-align:center}figure img{max-width:100%;border:1px solid #d9deef;border-radius:6px;background:#fff}
+  figcaption{font-size:13px;color:#555;margin-top:4px}
   </style>
 </head>
 <body>
@@ -321,10 +259,8 @@ id="toc-effort-and-cost-estimation-cocomo">3.5 Effort and cost
 estimation (COCOMO)</a></li>
 <li><a href="#risk-register" id="toc-risk-register">3.6 Risk
 register</a></li>
-<li><a href="#team-roles-raci" id="toc-team-roles-raci">3.7 Team roles
-(RACI)</a></li>
 <li><a href="#configuration-management"
-id="toc-configuration-management">3.8 Configuration management</a></li>
+id="toc-configuration-management">3.7 Configuration management</a></li>
 </ul></li>
 <li><a href="#test-plan-and-results" id="toc-test-plan-and-results">4.
 Test Plan and Results</a>
@@ -347,6 +283,8 @@ id="toc-defects-found-and-fixed-examples">4.5 Defects found and fixed
 <h1
 id="exotransit-exoplanet-transit-detection-vetting-pipeline">ExoTransit
 – Exoplanet Transit Detection &amp; Vetting Pipeline</h1>
+<p><strong>Live demo:</strong>
+https://aaryaa-e13.github.io/ExoTransit/</p>
 <p>A browser-based tool that finds exoplanet transits in TESS and Kepler
 light curves: detrending, Box Least Squares period search, transit
 fitting and false-positive vetting, with no installation and no external
@@ -418,8 +356,8 @@ page, or read the Markdown files in <code>docs/</code>.</p>
 <h1 id="software-requirements-specification-srs">1. Software
 Requirements Specification (SRS)</h1>
 <p><strong>Project:</strong> ExoTransit – Exoplanet Transit Detection
-&amp; Vetting Pipeline <strong>Version:</strong> 1.0 (IEEE
-830-style)</p>
+&amp; Vetting Pipeline<br />
+<strong>Version:</strong> 1.0 (IEEE 830-style)</p>
 <h2 id="introduction">1.1 Introduction</h2>
 <h3 id="purpose">Purpose</h3>
 <p>This document specifies the requirements for ExoTransit, a tool that
@@ -438,10 +376,7 @@ downloading data from online archives inside the app, and target pixel
 file (image) analysis.</p>
 <h3 id="definitions">Definitions</h3>
 <table>
-<colgroup>
-<col style="width: 50%" />
-<col style="width: 50%" />
-</colgroup>
+
 <thead>
 <tr>
 <th>Term</th>
@@ -495,11 +430,7 @@ format</td>
 <h3 id="stakeholders-and-user-classes">Stakeholders and user
 classes</h3>
 <table>
-<colgroup>
-<col style="width: 33%" />
-<col style="width: 33%" />
-<col style="width: 33%" />
-</colgroup>
+
 <thead>
 <tr>
 <th>Stakeholder</th>
@@ -547,11 +478,7 @@ radius.</li>
 </ul>
 <h2 id="functional-requirements">1.3 Functional requirements</h2>
 <table>
-<colgroup>
-<col style="width: 33%" />
-<col style="width: 33%" />
-<col style="width: 33%" />
-</colgroup>
+
 <thead>
 <tr>
 <th>ID</th>
@@ -646,12 +573,7 @@ and show whether each injected signal was recovered.</td>
 <h2 id="non-functional-requirements">1.4 Non-functional
 requirements</h2>
 <table>
-<colgroup>
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
-</colgroup>
+
 <thead>
 <tr>
 <th>ID</th>
@@ -728,11 +650,7 @@ escaped before display.</td>
 </table>
 <h2 id="use-cases">1.5 Use cases</h2>
 <table>
-<colgroup>
-<col style="width: 33%" />
-<col style="width: 33%" />
-<col style="width: 33%" />
-</colgroup>
+
 <thead>
 <tr>
 <th>UC</th>
@@ -780,14 +698,20 @@ explains the error.</td>
 </tr>
 </tbody>
 </table>
-<p><strong>UC-4 Run pipeline – main flow</strong> 1. User presses
-<em>Run pipeline</em>. 2. System validates settings (FR-03); if invalid,
-shows the problem and stops. 3. System cleans the data, detrends it and
-logs the noise level (FR-03, FR-04). 4. System runs BLS, refines the
-peak and vets the signal (FR-05 to FR-08). 5. System masks the found
-transits and repeats until no significant signal or the maximum count
-(FR-09). 6. System displays the verdict, metrics, plots and checklist
-(FR-10).</p>
+<p><strong>UC-4 Run pipeline – main flow</strong></p>
+<ol type="1">
+<li>User presses <em>Run pipeline</em>.</li>
+<li>System validates settings (FR-03); if invalid, shows the problem and
+stops.</li>
+<li>System cleans the data, detrends it and logs the noise level (FR-03,
+FR-04).</li>
+<li>System runs BLS, refines the peak and vets the signal (FR-05 to
+FR-08).</li>
+<li>System masks the found transits and repeats until no significant
+signal or the maximum count (FR-09).</li>
+<li>System displays the verdict, metrics, plots and checklist
+(FR-10).</li>
+</ol>
 <p><strong>Alternative flows:</strong> 2a invalid parameters → message,
 no run. 3a fewer than 100 valid points → error. 5a next peak is a
 harmonic of an earlier signal → search stops and the log says why.</p>
@@ -813,11 +737,7 @@ its own and swapped out (for example, a different search algorithm).</p>
 │        util.js (stats, RNG)          simulate.js (synthetic light curves)   │
 └────────────────────────────────────────────────────────────────────────────┘</code></pre>
 <table>
-<colgroup>
-<col style="width: 33%" />
-<col style="width: 33%" />
-<col style="width: 33%" />
-</colgroup>
+
 <thead>
 <tr>
 <th>Module</th>
@@ -894,93 +814,19 @@ its own and swapped out (for example, a different search algorithm).</p>
                                                                   |                        ^
                                                        report / JSON / CSV           mask transits, repeat (3.0)</code></pre>
 <h2 id="uml-diagrams">2.3 UML diagrams</h2>
-<p>Diagrams are written in Mermaid. Paste them into https://mermaid.live
-(or a Mermaid-enabled Markdown viewer) to render and export them as
-images for the report.</p>
+<p>Diagrams are written in Mermaid, which GitHub renders automatically;
+the HTML documentation shows them as images.</p>
 <h3 id="use-case-diagram">Use case diagram</h3>
-<div class="sourceCode" id="cb5"><pre
-class="sourceCode mermaid"><code class="sourceCode mermaid"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">flowchart</span> <span class="cn">LR</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">student</span>([<span class="vs">Student / Amateur astronomer</span>])</span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">dev</span>([<span class="vs">Developer / Reviewer</span>])</span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="kw">subgraph</span> <span class="dt">ExoTransit</span></span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    <span class="dt">UC1</span>((<span class="vs">Load demo target</span>))</span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    <span class="dt">UC2</span>((<span class="vs">Upload CSV/FITS</span>))</span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    <span class="dt">UC3</span>((<span class="vs">Configure analysis</span>))</span>
-<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    <span class="dt">UC4</span>((<span class="vs">Run pipeline</span>))</span>
-<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>    <span class="dt">UC5</span>((<span class="vs">Inspect candidate</span>))</span>
-<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>    <span class="dt">UC6</span>((<span class="vs">Export report</span>))</span>
-<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>    <span class="dt">UC7</span>((<span class="vs">Run test suite</span>))</span>
-<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>  <span class="kw">end</span></span>
-<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>  <span class="dt">student</span> <span class="pp">---</span> <span class="dt">UC1</span> <span class="kw">&amp; </span><span class="dt">UC2</span> <span class="kw">&amp; </span><span class="dt">UC3</span> <span class="kw">&amp; </span><span class="dt">UC4</span> <span class="kw">&amp; </span><span class="dt">UC5</span> <span class="kw">&amp; </span><span class="dt">UC6</span></span>
-<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>  <span class="dt">dev</span> <span class="pp">---</span> <span class="dt">UC7</span></span>
-<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>  <span class="dt">UC4</span> <span class="pp">-.</span> <span class="vs">includes </span><span class="pp">.-&gt;</span> <span class="dt">V</span>((<span class="vs">Vet signal</span>))</span>
-<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>  <span class="dt">UC2</span> <span class="pp">-.</span> <span class="vs">extends </span><span class="pp">.-&gt;</span> <span class="dt">E</span>((<span class="vs">Show file error</span>))</span></code></pre></div>
+<p><img src="img/usecase.png" alt="Use case diagram" /></p>
 <h3 id="class-diagram">Class diagram</h3>
-<div class="sourceCode" id="cb6"><pre
-class="sourceCode mermaid"><code class="sourceCode mermaid"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">classDiagram</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="kw">class</span><span class="dt"> LightCurve {</span> <span class="kw">+</span>time[] +flux[] +flux_err[] +quality[] +meta <span class="dt">}</span></span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="kw">class</span><span class="dt"> CleanLightCurve {</span> <span class="kw">+</span>report: kept, nan, flagged <span class="dt">}</span></span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>  <span class="kw">class</span><span class="dt"> Preprocessed {</span> <span class="kw">+</span>trend[] +flat[] +keep[] +noise +baseline +run(lc, params) <span class="dt">}</span></span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>  <span class="kw">class</span><span class="dt"> BLSResult {</span> <span class="kw">+</span>periods[] +power[] +sde[] +best +SDE +search(t, f, e, params) <span class="dt">}</span></span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>  <span class="kw">class</span><span class="dt"> Candidate {</span> <span class="kw">+</span>period +t0 +depth +duration +snr +SDE +rEarth +sizeClass +verdict +checks[] <span class="dt">}</span></span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>  <span class="kw">class</span><span class="dt"> TrapezoidFit {</span> <span class="kw">+</span>depth +T14 +tau +shape <span class="dt">}</span></span>
-<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>  <span class="kw">class</span><span class="dt"> VettingCheck {</span> <span class="kw">+</span>name +pass +severity +detail <span class="dt">}</span></span>
-<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>  <span class="kw">class</span><span class="dt"> Pipeline {</span> <span class="kw">+</span>run(lc, params, hooks) +maskTransits() +compareTruth() <span class="dt">}</span></span>
-<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>  <span class="kw">class</span><span class="dt"> Plot {</span> <span class="kw">+</span>setData(series) +zoomTo(a,b) +reset() +toPNG() <span class="dt">}</span></span>
-<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>  <span class="kw">class</span><span class="dt"> App {</span> <span class="kw">+</span>loadDemo() +loadFile() +run() +render() +exportReport() <span class="dt">}</span></span>
-<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>  <span class="dt">LightCurve</span> <span class="pp">&lt;|--</span> <span class="dt">CleanLightCurve</span></span>
-<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>  <span class="dt">Pipeline</span> <span class="pp">..&gt;</span> <span class="dt">CleanLightCurve</span> :<span class="vs"> creates</span></span>
-<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>  <span class="dt">Pipeline</span> <span class="pp">..&gt;</span> <span class="dt">Preprocessed</span> :<span class="vs"> creates</span></span>
-<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>  <span class="dt">Pipeline</span> <span class="pp">..&gt;</span> <span class="dt">BLSResult</span> :<span class="vs"> uses</span></span>
-<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>  <span class="dt">Pipeline</span> <span class="st">&quot;1&quot;</span> <span class="pp">o--</span> <span class="st">&quot;</span><span class="sc">*</span><span class="st">&quot;</span> <span class="dt">Candidate</span> <span class="at">:</span> produces</span>
-<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a>  <span class="dt">Candidate</span> <span class="pp">*--</span> <span class="dt">TrapezoidFit</span></span>
-<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a>  <span class="dt">Candidate</span> <span class="pp">*--</span> <span class="st">&quot;8&quot;</span> <span class="dt">VettingCheck</span></span>
-<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a>  <span class="dt">App</span> <span class="pp">--&gt;</span> <span class="dt">Pipeline</span></span>
-<span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a>  <span class="dt">App</span> <span class="pp">--&gt;</span> <span class="st">&quot;7&quot;</span> <span class="dt">Plot</span></span></code></pre></div>
+<p><img src="img/class.png" alt="Class diagram" /></p>
 <h3 id="sequence-diagram-run-pipeline">Sequence diagram: Run
 pipeline</h3>
-<div class="sourceCode" id="cb7"><pre
-class="sourceCode mermaid"><code class="sourceCode mermaid"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="kw">sequenceDiagram</span></span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">actor U as User</span></span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  <span class="kw">participant</span><span class="vs"> A</span><span class="kw"> as </span><span class="vs">App</span></span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>  <span class="kw">participant</span><span class="vs"> P</span><span class="kw"> as </span><span class="vs">Pipeline</span></span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>  <span class="kw">participant</span><span class="vs"> I</span><span class="kw"> as </span><span class="vs">Ingest</span></span>
-<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>  <span class="kw">participant</span><span class="vs"> D</span><span class="kw"> as </span><span class="vs">Preprocess</span></span>
-<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>  <span class="kw">participant</span><span class="vs"> B</span><span class="kw"> as </span><span class="vs">BLS</span></span>
-<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>  <span class="kw">participant</span><span class="vs"> V</span><span class="kw"> as </span><span class="vs">Vetting</span></span>
-<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>  <span class="dt">U</span><span class="pp">-&gt;&gt;</span><span class="dt">A</span><span class="at">:</span><span class="vs"> click &quot;Run pipeline&quot;</span></span>
-<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>  <span class="dt">A</span><span class="pp">-&gt;&gt;</span><span class="dt">A</span><span class="at">:</span><span class="vs"> validate parameters</span></span>
-<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>  <span class="dt">A</span><span class="pp">-&gt;&gt;</span><span class="dt">P</span><span class="at">:</span><span class="vs"> run(rawLC, params, hooks)</span></span>
-<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>  <span class="dt">P</span><span class="pp">-&gt;&gt;</span><span class="dt">I</span><span class="at">:</span><span class="vs"> clean(rawLC)</span></span>
-<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>  <span class="dt">I</span><span class="pp">--&gt;&gt;</span><span class="dt">P</span><span class="at">:</span><span class="vs"> clean LC + report</span></span>
-<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>  <span class="dt">P</span><span class="pp">-&gt;&gt;</span><span class="dt">D</span><span class="at">:</span><span class="vs"> run(cleanLC, params)</span></span>
-<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>  <span class="dt">D</span><span class="pp">--&gt;&gt;</span><span class="dt">P</span><span class="at">:</span><span class="vs"> detrended flux, noise</span></span>
-<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>  <span class="kw">loop</span><span class="vs"> for each signal (max N)</span></span>
-<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>    <span class="dt">P</span><span class="pp">-&gt;&gt;</span><span class="dt">B</span><span class="at">:</span><span class="vs"> search(time, flux, err, grid)</span></span>
-<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>    <span class="dt">B</span><span class="pp">--&gt;&gt;</span><span class="dt">A</span><span class="at">:</span><span class="vs"> onProgress(%)</span></span>
-<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a>    <span class="dt">B</span><span class="pp">--&gt;&gt;</span><span class="dt">P</span><span class="at">:</span><span class="vs"> best peak, periodogram, SDE</span></span>
-<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a>    <span class="dt">P</span><span class="pp">-&gt;&gt;</span><span class="dt">V</span><span class="at">:</span><span class="vs"> vet(data, peak)</span></span>
-<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a>    <span class="dt">V</span><span class="pp">--&gt;&gt;</span><span class="dt">P</span><span class="at">:</span><span class="vs"> candidate + checks + verdict</span></span>
-<span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a>    <span class="kw">alt</span><span class="vs"> no significant signal or harmonic</span></span>
-<span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a>      <span class="dt">P</span><span class="pp">--&gt;&gt;</span><span class="dt">P</span><span class="at">:</span><span class="vs"> stop loop</span></span>
-<span id="cb7-24"><a href="#cb7-24" aria-hidden="true" tabindex="-1"></a>    <span class="kw">else</span></span>
-<span id="cb7-25"><a href="#cb7-25" aria-hidden="true" tabindex="-1"></a>      <span class="dt">P</span><span class="pp">-&gt;&gt;</span><span class="dt">P</span><span class="at">:</span><span class="vs"> mask transits</span></span>
-<span id="cb7-26"><a href="#cb7-26" aria-hidden="true" tabindex="-1"></a>    <span class="kw">end</span></span>
-<span id="cb7-27"><a href="#cb7-27" aria-hidden="true" tabindex="-1"></a>  <span class="kw">end</span></span>
-<span id="cb7-28"><a href="#cb7-28" aria-hidden="true" tabindex="-1"></a>  <span class="dt">P</span><span class="pp">--&gt;&gt;</span><span class="dt">A</span><span class="at">:</span><span class="vs"> result (candidates, log, truth)</span></span>
-<span id="cb7-29"><a href="#cb7-29" aria-hidden="true" tabindex="-1"></a>  <span class="dt">A</span><span class="pp">--&gt;&gt;</span><span class="dt">U</span><span class="at">:</span><span class="vs"> verdict, metrics, plots</span></span></code></pre></div>
+<p><img src="img/seq.png" alt="Sequence diagram: Run pipeline" /></p>
 <h3 id="activity-diagram-vetting-decision">Activity diagram: Vetting
 decision</h3>
-<div class="sourceCode" id="cb8"><pre
-class="sourceCode mermaid"><code class="sourceCode mermaid"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="kw">flowchart</span> <span class="cn">TD</span></span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">S</span>([<span class="vs">BLS peak</span>]) <span class="pp">--&gt;</span> <span class="dt">F</span>[<span class="vs">Fit trapezoid, count transits, red-noise SNR</span>]</span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">F</span> <span class="pp">--&gt;</span> <span class="dt">Q1</span>{<span class="vs">SNR ≥ 7.1 and SDE ≥ 7?</span>}</span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">Q1</span> <span class="pp">--</span> <span class="vs">no </span><span class="pp">--&gt;</span> <span class="dt">N</span>[<span class="vs">No significant signal</span>]</span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">Q1</span> <span class="pp">--</span> <span class="vs">yes </span><span class="pp">--&gt;</span> <span class="dt">Q2</span>{<span class="vs">Odd/even differ ≥4σ, or big secondary eclipse, or radius &gt; 2.2 R_Jup?</span>}</span>
-<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>  <span class="dt">Q2</span> <span class="pp">--</span> <span class="vs">yes </span><span class="pp">--&gt;</span> <span class="dt">EB</span>[<span class="vs">Likely eclipsing binary</span>]</span>
-<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>  <span class="dt">Q2</span> <span class="pp">--</span> <span class="vs">no </span><span class="pp">--&gt;</span> <span class="dt">Q3</span>{<span class="vs">≥2 transits and no single event dominates?</span>}</span>
-<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>  <span class="dt">Q3</span> <span class="pp">--</span> <span class="vs">no </span><span class="pp">--&gt;</span> <span class="dt">IN</span>[<span class="vs">Inconclusive: single event</span>]</span>
-<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>  <span class="dt">Q3</span> <span class="pp">--</span> <span class="vs">yes </span><span class="pp">--&gt;</span> <span class="dt">PC</span>[<span class="vs">Planet candidate</span>]</span></code></pre></div>
+<p><img src="img/activity.png"
+alt="Activity diagram: vetting decision" /></p>
 <h2 id="key-algorithms">2.4 Key algorithms</h2>
 <p><strong>Detrending.</strong> For points spaced along the light curve,
 fit a quadratic to the flux within ±window/2 days by weighted least
@@ -1007,10 +853,6 @@ from overview (whole light curve) to detail (folded transit, vetting
 plots), then exports. Colour is consistent per signal across all plots.
 Verdicts use plain language with an explanation.</p>
 <h1 id="project-management-plan">3. Project Management Plan</h1>
-<blockquote>
-<p>Replace “Member A–D” with your team’s names. Dates assume a 6-week
-project; shift them to your calendar.</p>
-</blockquote>
 <h2 id="process-model-scrum-agile">3.1 Process model: Scrum (Agile)</h2>
 <p><strong>Why Scrum and not Waterfall?</strong> The science side has
 real uncertainty: we could not know in advance which detrending method
@@ -1019,10 +861,7 @@ planets. Short sprints let us build a working slice, test it on known
 answers, and adjust. Waterfall would have frozen those choices before we
 had evidence.</p>
 <table>
-<colgroup>
-<col style="width: 50%" />
-<col style="width: 50%" />
-</colgroup>
+
 <thead>
 <tr>
 <th>Scrum element</th>
@@ -1031,12 +870,9 @@ had evidence.</p>
 </thead>
 <tbody>
 <tr>
-<td>Product owner</td>
-<td>Member A (keeps the backlog in priority order)</td>
-</tr>
-<tr>
-<td>Scrum master</td>
-<td>Member B (runs stand-ups, removes blockers)</td>
+<td>Roles</td>
+<td>One developer held all three Scrum roles: product owner (keeps the
+backlog in priority order), Scrum master and developer</td>
 </tr>
 <tr>
 <td>Sprint length</td>
@@ -1044,25 +880,20 @@ had evidence.</p>
 </tr>
 <tr>
 <td>Ceremonies</td>
-<td>Planning (start), 10-min stand-up (3×/week), review + demo,
+<td>Sprint planning, short progress check every few days, review + demo,
 retrospective</td>
 </tr>
 <tr>
 <td>Definition of done</td>
-<td>Code reviewed, automated test added and passing, works in Chrome and
-Edge, documented</td>
+<td>Works in the browser, the whole automated test suite passes,
+documented</td>
 </tr>
 </tbody>
 </table>
 <h2 id="product-backlog-and-sprints">3.2 Product backlog and
 sprints</h2>
 <table>
-<colgroup>
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
-</colgroup>
+
 <thead>
 <tr>
 <th>Sprint</th>
@@ -1095,16 +926,19 @@ test suite + injection-recovery (5), docs (3)</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Example user stories (with acceptance criteria)</strong> -
-<em>As a student, I want to drop a TESS FITS file so that I can analyse
-a real star.</em> AC: PDCSAP flux and target name read; NaNs and flagged
-points removed; error shown for wrong files. - <em>As a student, I want
-to know if a dip could be two stars eclipsing so that I don’t claim a
-fake planet.</em> AC: the EB demo is labelled “Likely eclipsing binary”
-with the reason shown. - <em>As a developer, I want to run all tests
-with one command so that I can check the software works.</em> AC:
+<p><strong>Example user stories (with acceptance criteria)</strong></p>
+<ul>
+<li><em>As a student, I want to drop a TESS FITS file so that I can
+analyse a real star.</em> AC: PDCSAP flux and target name read; NaNs and
+flagged points removed; error shown for wrong files.</li>
+<li><em>As a student, I want to know if a dip could be two stars
+eclipsing so that I don’t claim a fake planet.</em> AC: the EB demo is
+labelled “Likely eclipsing binary” with the reason shown.</li>
+<li><em>As a developer, I want to run all tests with one command so that
+I can check the software works.</em> AC:
 <code>node tests/run_tests.js</code> prints PASS/FAIL per test and a
-total.</p>
+total.</li>
+</ul>
 <p><strong>Sprint 2 retrospective (example):</strong> the spotted-star
 demo failed because the plain biweight filter could not follow fast
 variability (noise rose to 1,700 ppm). Action: added a robust
@@ -1115,7 +949,7 @@ the planet was recovered. This is documented in the risk register
 (WBS)</h2>
 <pre><code>1 ExoTransit
 ├── 1.1 Project management: planning, sprint ceremonies, status reports
-├── 1.2 Requirements: stakeholder interviews, SRS, use cases
+├── 1.2 Requirements: stakeholder analysis, SRS, use cases
 ├── 1.3 Design: architecture, UML, UI wireframes
 ├── 1.4 Implementation
 │   ├── 1.4.1 Data ingest (CSV, FITS, cleaning)
@@ -1131,20 +965,7 @@ the planet was recovered. This is documented in the risk register
 <h2 id="schedule-pert-cpm">3.4 Schedule: PERT / CPM</h2>
 <p>Durations in working days; te = (o + 4m + p) / 6.</p>
 <table>
-<colgroup>
-<col style="width: 8%" />
-<col style="width: 8%" />
-<col style="width: 8%" />
-<col style="width: 8%" />
-<col style="width: 8%" />
-<col style="width: 8%" />
-<col style="width: 8%" />
-<col style="width: 8%" />
-<col style="width: 8%" />
-<col style="width: 8%" />
-<col style="width: 8%" />
-<col style="width: 8%" />
-</colgroup>
+
 <thead>
 <tr>
 <th>ID</th>
@@ -1306,12 +1127,18 @@ the planet was recovered. This is documented in the risk register
 </table>
 <p><strong>Critical path: A → B → D → E → F → G → H → J = 33.5 working
 days (≈ 6.7 weeks).</strong> Any delay in detrending, BLS or vetting
-delays the whole project, so the strongest programmers were put on
-those. UI (C) and documentation (I) have slack and were run in
+delays the whole project, so these were scheduled first and given the
+most time. UI (C) and documentation (I) have slack and were run in
 parallel.</p>
 <p>Variance on the critical path = Σ((p−o)/6)² ≈ 3.69 days², σ ≈ 1.92
 days. Probability of finishing within 36 days: z = (36 − 33.5)/1.92 ≈
 1.30 → about <strong>90%</strong>.</p>
+<figure>
+<img src="img/pert.png"
+alt="PERT network: the critical path is shown in red" />
+<figcaption aria-hidden="true">PERT network: the critical path is shown
+in red</figcaption>
+</figure>
 <h3 id="gantt-chart-weeks">Gantt chart (weeks)</h3>
 <table>
 <thead>
@@ -1434,33 +1261,36 @@ estimation (COCOMO)</h2>
 <p>Measured size of delivered code (non-blank lines): application 2,075
 LOC + tests 384 LOC = <strong>2.46 KLOC</strong>.</p>
 <p><strong>Basic COCOMO, organic mode</strong> (small team, familiar
-environment): - Effort E = 2.4 × (2.46)^1.05 = <strong>6.2
-person-months</strong> - Development time D = 2.5 × (6.2)^0.38 =
-<strong>5.0 months</strong> - Average staff = E / D ≈ <strong>1.2
-people</strong></p>
-<p><strong>Discussion.</strong> The real project took a 4-person team
-about 6 weeks part-time (≈ 4 × 1.5 months × 0.35 FTE ≈ 2.1
-person-months). COCOMO’s 1981 calibration over-estimates for small
-modern projects because we used high-level tooling, no third-party
-integration and heavy code reuse of well-known algorithms. Intermediate
-COCOMO with effort multipliers for high analyst capability (0.86), use
-of modern tools (0.91) and high product complexity (1.15) gives E ≈ 6.2
-× 0.86 × 0.91 × 1.15 ≈ 5.6 PM, still above the actual effort, which is
-normal for student-scale projects.</p>
-<p><strong>Cost (indicative):</strong> 2.1 actual person-months ×
-₹35,000 (junior developer month) ≈ <strong>₹73,500</strong>.
-Infrastructure cost: ₹0 (runs in the browser, no server, open data).</p>
+environment):</p>
+<ul>
+<li>Effort E = 2.4 × (2.459)^1.05 = <strong>6.17
+person-months</strong></li>
+<li>Development time D = 2.5 × (6.17)^0.38 = <strong>4.99
+months</strong></li>
+<li>Average staff = E / D ≈ <strong>1.24 people</strong></li>
+</ul>
+<p><strong>Intermediate COCOMO</strong> (organic: E = 3.2 × KLOC^1.05 ×
+EAF). Cost drivers rated away from nominal: product complexity high
+(1.15) and use of modern tools high (0.91), so EAF = 1.15 × 0.91 =
+1.0465:</p>
+<ul>
+<li>Effort E = 3.2 × (2.459)^1.05 × 1.0465 = <strong>8.61
+person-months</strong></li>
+<li>Development time D = 2.5 × (8.61)^0.38 = <strong>5.67
+months</strong></li>
+</ul>
+<p><strong>Discussion.</strong> COCOMO was calibrated on large 1970s
+projects and over-estimates the effort of a small modern program built
+by one developer with high-level tools and well-known algorithms, so
+these figures are an upper bound for planning rather than a
+prediction.</p>
+<p><strong>Cost (indicative):</strong> at ₹35,000 per person-month
+(junior developer), about <strong>₹2.16 lakh</strong> (basic) to
+<strong>₹3.01 lakh</strong> (intermediate). Infrastructure cost: ₹0
+(runs in the browser, no server, open data).</p>
 <h2 id="risk-register">3.6 Risk register</h2>
 <table style="width:99%;">
-<colgroup>
-<col style="width: 14%" />
-<col style="width: 14%" />
-<col style="width: 14%" />
-<col style="width: 14%" />
-<col style="width: 14%" />
-<col style="width: 14%" />
-<col style="width: 14%" />
-</colgroup>
+
 <thead>
 <tr>
 <th>ID</th>
@@ -1475,7 +1305,7 @@ Infrastructure cost: ₹0 (runs in the browser, no server, open data).</p>
 <tbody>
 <tr>
 <td>R1</td>
-<td>Team lacks astrophysics background</td>
+<td>Lack of astrophysics background</td>
 <td>H</td>
 <td>M</td>
 <td>6</td>
@@ -1544,85 +1374,21 @@ fallback</td>
 </tr>
 <tr>
 <td>R8</td>
-<td>Team member unavailable</td>
+<td>Developer unavailable (illness, exams)</td>
 <td>M</td>
 <td>M</td>
 <td>4</td>
-<td>Pair programming on critical-path modules; documented code; shared
-repository</td>
+<td>Slack on non-critical work; modular, documented code; everything in
+Git</td>
 <td>Monitored</td>
 </tr>
 </tbody>
 </table>
 <p>Probability/Impact: L=1, M=2, H=3; Score = P × I.</p>
-<h2 id="team-roles-raci">3.7 Team roles (RACI)</h2>
-<table>
-<thead>
-<tr>
-<th>Activity</th>
-<th>Member A</th>
-<th>Member B</th>
-<th>Member C</th>
-<th>Member D</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Requirements &amp; SRS</td>
-<td>A</td>
-<td>R</td>
-<td>C</td>
-<td>C</td>
-</tr>
-<tr>
-<td>Ingest &amp; simulator</td>
-<td>C</td>
-<td>R</td>
-<td>I</td>
-<td>A</td>
-</tr>
-<tr>
-<td>Detrending &amp; BLS</td>
-<td>R</td>
-<td>C</td>
-<td>A</td>
-<td>I</td>
-</tr>
-<tr>
-<td>Vetting</td>
-<td>A</td>
-<td>I</td>
-<td>R</td>
-<td>C</td>
-</tr>
-<tr>
-<td>UI &amp; plots</td>
-<td>I</td>
-<td>C</td>
-<td>C</td>
-<td>R/A</td>
-</tr>
-<tr>
-<td>Testing</td>
-<td>C</td>
-<td>A</td>
-<td>R</td>
-<td>R</td>
-</tr>
-<tr>
-<td>Documentation &amp; report</td>
-<td>R</td>
-<td>C</td>
-<td>C</td>
-<td>A</td>
-</tr>
-</tbody>
-</table>
-<p>R = Responsible, A = Accountable, C = Consulted, I = Informed.</p>
-<h2 id="configuration-management">3.8 Configuration management</h2>
+<h2 id="configuration-management">3.7 Configuration management</h2>
 <ul>
 <li>Git repository; <code>main</code> is always runnable; features
-developed on branches and merged after review.</li>
+developed on branches and merged only when all tests pass.</li>
 <li>Every merge must keep <code>node tests/run_tests.js</code> at 100%
 passing.</li>
 <li>Version tags at each sprint review (v0.1, v0.2, v1.0).</li>
@@ -1630,12 +1396,7 @@ passing.</li>
 <h1 id="test-plan-and-results">4. Test Plan and Results</h1>
 <h2 id="strategy">4.1 Strategy</h2>
 <table>
-<colgroup>
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
-</colgroup>
+
 <thead>
 <tr>
 <th>Level</th>
@@ -1694,13 +1455,7 @@ and TESS teams use to measure pipeline completeness.</p>
 high-severity defect; manual checklist complete.</p>
 <h2 id="test-cases-and-results">4.2 Test cases and results</h2>
 <table>
-<colgroup>
-<col style="width: 20%" />
-<col style="width: 20%" />
-<col style="width: 20%" />
-<col style="width: 20%" />
-<col style="width: 20%" />
-</colgroup>
+
 <thead>
 <tr>
 <th>ID</th>
@@ -1859,12 +1614,7 @@ keywords)</td>
 <p><strong>Summary: 20 / 20 automated tests passed.</strong></p>
 <h3 id="manual-tests">Manual tests</h3>
 <table>
-<colgroup>
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
-</colgroup>
+
 <thead>
 <tr>
 <th>ID</th>
@@ -1923,12 +1673,7 @@ Firefox with Wi-Fi off</td>
 <h2 id="requirements-traceability-matrix">4.3 Requirements traceability
 matrix</h2>
 <table>
-<colgroup>
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
-</colgroup>
+
 <thead>
 <tr>
 <th>Requirement</th>
@@ -2084,12 +1829,7 @@ meeting NFR-04.</p>
 <h2 id="defects-found-and-fixed-examples">4.5 Defects found and fixed
 (examples)</h2>
 <table>
-<colgroup>
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
-</colgroup>
+
 <thead>
 <tr>
 <th>ID</th>
