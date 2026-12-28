@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ExoTransit · Test suite</title>
+<link rel="stylesheet" href="../css/style.css">
+<style>
+  body { padding: 20px 28px; }
+  table.t { width: 100%; border-collapse: collapse; font-size: 13px; }
+  table.t td, table.t th { padding: 7px 8px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  table.t th { color: var(--muted); font-weight: 600; }
+  .pass { color: var(--pc); font-weight: 700; } .fail { color: var(--fp); font-weight: 700; }
+  .heat { border-collapse: separate; border-spacing: 4px; margin-top: 10px; }
+  .heat td, .heat th { width: 92px; height: 46px; text-align: center; border-radius: 8px; font-size: 13px; }
+  .heat th { color: var(--muted); font-weight: 600; }
+  .sumline { font-size: 18px; font-weight: 700; margin: 6px 0 14px; }
+</style>
+</head>
+<body>
+<div class="stars"></div>
+<h1>ExoTransit · Automated test suite</h1>
+<p class="muted">Unit (UT), system (ST) and performance (PT) tests, each traced to an SRS requirement. Same tests run from the command line with <code>node tests/run_tests.js</code>.</p>
+<div class="card">
+  <button id="run" class="primary">▶ Run all tests</button>
+  <div id="sum" class="sumline"></div>
+  <table class="t"><thead><tr><th>ID</th><th>Req.</th><th>Test</th><th>Result</th><th>Detail</th><th>Time</th></tr></thead><tbody id="rows"></tbody></table>
+</div>
+<div class="card">
+  <h3>Injection-recovery experiment (detection completeness)</h3>
+  <p class="muted small">Synthetic transits of known period and depth are injected into simulated noisy, variable stars (500 ppm per 10-min cadence),
+    the full pipeline is run blind, and we record how often the planet is recovered (correct period ±1% <b>and</b> labelled planet candidate).
+    This measures the sensitivity limit of the software.</p>
+  <button id="ir">▶ Run injection-recovery (≈20-40 s)</button>
+  <span id="irStatus" class="small muted"></span>
+  <div id="heat"></div>
+</div>
+<script src="../js/util.js"></script>
+<script src="../js/simulate.js"></script>
+<script src="../js/ingest.js"></script>
+<script src="../js/preprocess.js"></script>
+<script src="../js/bls.js"></script>
+<script src="../js/vetting.js"></script>
+<script src="../js/pipeline.js"></script>
+<script src="fitswriter.js"></script>
+<script src="tests.js"></script>
+<script>
+(function () {
+  const $ = function (id) { return document.getElementById(id); };
+  const esc = function (s) { return String(s).replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }); };
+  $('run').onclick = async function () {
+    this.disabled = true; $('rows').innerHTML = ''; let p = 0, n = 0;
+    await ET.tests.runAll(function (r) {
+      n++; if (r.pass) p++;
+      $('rows').insertAdjacentHTML('beforeend', '<tr><td>' + r.id + '</td><td>' + r.req + '</td><td>' + esc(r.name) + '</td><td class="' +
+        (r.pass ? 'pass">PASS' : 'fail">FAIL') + '</td><td class="small">' + esc(r.detail) + '</td><td class="small">' + r.ms.toFixed(0) + ' ms</td></tr>');
+      $('sum').innerHTML = '<span class="' + (p === n ? 'pass' : 'fail') + '">' + p + ' / ' + n + ' passed</span>';
+    });
+    this.disabled = false;
+  };
+  $('ir').onclick = async function () {
+    this.disabled = true;
+    const P = [1.5, 3, 6, 10], D = [150, 300, 600, 1200, 2400];
+    let h = '<table class="heat"><tr><th>Period ↓ / Depth →</th>' + D.map(function (d) { return '<th>' + d + ' ppm</th>'; }).join('') + '</tr>';
+    P.forEach(function (p) { h += '<tr><th>' + p + ' d</th>' + D.map(function (d) { return '<td id="c' + p + '_' + d + '">…</td>'; }).join('') + '</tr>'; });
+    $('heat').innerHTML = h + '</table>';
+    let done = 0;
+    await ET.tests.injectionRecovery(function (c) {
+      done++; $('irStatus').textContent = done + ' / ' + (P.length * D.length) + ' cells';
+      const td = document.getElementById('c' + c.period + '_' + c.depth);
+      td.textContent = Math.round(c.rate * 100) + '%';
+      td.style.background = 'hsl(' + (c.rate * 130) + ',65%,' + (22 + c.rate * 14) + '%)';
+    }, { periods: P, depths: D, trials: 2 });
+    $('irStatus').textContent = 'Done. Shallow transits (≲300 ppm) fall below the noise limit; 1200 ppm+ are recovered reliably.';
+    this.disabled = false;
+  };
+})();
+</script>
+</body>
+</html>

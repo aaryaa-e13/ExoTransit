@@ -1,0 +1,2133 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.12.1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>ExoTransit – Project Documentation</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+    <style type="text/css">body{font:15px/1.55 "Segoe UI",system-ui,sans-serif;max-width:980px;margin:30px auto;padding:0 24px;color:#1b1f2a}
+  h1{border-bottom:3px solid #ffb03b;padding-bottom:6px;margin-top:48px}h2{margin-top:30px;color:#22306b}
+  table{border-collapse:collapse;width:100%;font-size:13.5px;margin:10px 0}th,td{border:1px solid #d9deef;padding:6px 8px;text-align:left;vertical-align:top}
+  th{background:#f1f4ff}pre{background:#0f1430;color:#e6ebff;padding:12px 14px;border-radius:8px;overflow:auto;font-size:12.5px;line-height:1.35}
+  code{font-family:Consolas,ui-monospace,monospace}blockquote{border-left:4px solid #ffb03b;margin:0;padding:4px 14px;background:#fff8ec}
+  nav#TOC{background:#f6f8ff;border:1px solid #dfe4ff;border-radius:10px;padding:10px 20px}
+  header h1.title{border:none;font-size:30px}
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">ExoTransit – Project Documentation</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#exotransit-exoplanet-transit-detection-vetting-pipeline"
+id="toc-exotransit-exoplanet-transit-detection-vetting-pipeline">ExoTransit
+– Exoplanet Transit Detection &amp; Vetting Pipeline</a>
+<ul>
+<li><a href="#how-to-run" id="toc-how-to-run">How to run</a></li>
+<li><a href="#using-real-nasa-data" id="toc-using-real-nasa-data">Using
+real NASA data</a></li>
+<li><a href="#features" id="toc-features">Features</a></li>
+<li><a href="#project-structure" id="toc-project-structure">Project
+structure</a></li>
+<li><a href="#documentation"
+id="toc-documentation">Documentation</a></li>
+</ul></li>
+<li><a href="#software-requirements-specification-srs"
+id="toc-software-requirements-specification-srs">1. Software
+Requirements Specification (SRS)</a>
+<ul>
+<li><a href="#introduction" id="toc-introduction">1.1
+Introduction</a></li>
+<li><a href="#overall-description" id="toc-overall-description">1.2
+Overall description</a></li>
+<li><a href="#functional-requirements"
+id="toc-functional-requirements">1.3 Functional requirements</a></li>
+<li><a href="#non-functional-requirements"
+id="toc-non-functional-requirements">1.4 Non-functional
+requirements</a></li>
+<li><a href="#use-cases" id="toc-use-cases">1.5 Use cases</a></li>
+</ul></li>
+<li><a href="#system-design" id="toc-system-design">2. System Design</a>
+<ul>
+<li><a href="#architecture" id="toc-architecture">2.1
+Architecture</a></li>
+<li><a href="#data-flow-diagram-level-1"
+id="toc-data-flow-diagram-level-1">2.2 Data flow diagram (Level
+1)</a></li>
+<li><a href="#uml-diagrams" id="toc-uml-diagrams">2.3 UML
+diagrams</a></li>
+<li><a href="#key-algorithms" id="toc-key-algorithms">2.4 Key
+algorithms</a></li>
+<li><a href="#user-interface-design" id="toc-user-interface-design">2.5
+User interface design</a></li>
+</ul></li>
+<li><a href="#project-management-plan"
+id="toc-project-management-plan">3. Project Management Plan</a>
+<ul>
+<li><a href="#process-model-scrum-agile"
+id="toc-process-model-scrum-agile">3.1 Process model: Scrum
+(Agile)</a></li>
+<li><a href="#product-backlog-and-sprints"
+id="toc-product-backlog-and-sprints">3.2 Product backlog and
+sprints</a></li>
+<li><a href="#work-breakdown-structure-wbs"
+id="toc-work-breakdown-structure-wbs">3.3 Work breakdown structure
+(WBS)</a></li>
+<li><a href="#schedule-pert-cpm" id="toc-schedule-pert-cpm">3.4
+Schedule: PERT / CPM</a></li>
+<li><a href="#effort-and-cost-estimation-cocomo"
+id="toc-effort-and-cost-estimation-cocomo">3.5 Effort and cost
+estimation (COCOMO)</a></li>
+<li><a href="#risk-register" id="toc-risk-register">3.6 Risk
+register</a></li>
+<li><a href="#team-roles-raci" id="toc-team-roles-raci">3.7 Team roles
+(RACI)</a></li>
+<li><a href="#configuration-management"
+id="toc-configuration-management">3.8 Configuration management</a></li>
+</ul></li>
+<li><a href="#test-plan-and-results" id="toc-test-plan-and-results">4.
+Test Plan and Results</a>
+<ul>
+<li><a href="#strategy" id="toc-strategy">4.1 Strategy</a></li>
+<li><a href="#test-cases-and-results"
+id="toc-test-cases-and-results">4.2 Test cases and results</a></li>
+<li><a href="#requirements-traceability-matrix"
+id="toc-requirements-traceability-matrix">4.3 Requirements traceability
+matrix</a></li>
+<li><a href="#injection-recovery-results-validation"
+id="toc-injection-recovery-results-validation">4.4 Injection-recovery
+results (validation)</a></li>
+<li><a href="#defects-found-and-fixed-examples"
+id="toc-defects-found-and-fixed-examples">4.5 Defects found and fixed
+(examples)</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1
+id="exotransit-exoplanet-transit-detection-vetting-pipeline">ExoTransit
+– Exoplanet Transit Detection &amp; Vetting Pipeline</h1>
+<p>A browser-based tool that finds exoplanet transits in TESS and Kepler
+light curves: detrending, Box Least Squares period search, transit
+fitting and false-positive vetting, with no installation and no external
+libraries.</p>
+<p>ExoTransit finds planets around other stars from their light curves
+(brightness over time). It reads NASA TESS/Kepler FITS files or CSV
+files, removes stellar variability, searches for periodic transits with
+the Box Least Squares algorithm, estimates the planet’s size, runs eight
+false-positive checks, and exports a report.</p>
+<h2 id="how-to-run">How to run</h2>
+<p><strong>Double-click <code>index.html</code>.</strong> It opens in
+your browser. No installation, no internet, no libraries.</p>
+<ol type="1">
+<li>Pick a demo star on the left (each has a known answer) or drop a
+CSV/FITS file.</li>
+<li>Press <strong>Run pipeline</strong>.</li>
+<li>Read the verdict, explore the plots (drag to zoom, double-click to
+reset), and export the report.</li>
+</ol>
+<p><strong>Tests:</strong> open <code>tests/tests.html</code> and press
+<em>Run all tests</em>, or, with Node.js installed:</p>
+<pre><code>node tests/run_tests.js          # 20 unit/system/performance tests
+node tests/run_tests.js --ir     # + injection-recovery experiment</code></pre>
+<h2 id="using-real-nasa-data">Using real NASA data</h2>
+<ol type="1">
+<li>Go to https://mast.stsci.edu (or
+https://exofop.ipac.caltech.edu/tess/), search a TESS target,
+e.g. <code>TOI-270</code> or <code>WASP-18</code>.</li>
+<li>Download a light curve file ending in <code>_lc.fits</code>
+(2-minute cadence “SPOC” product).</li>
+<li>Drop it on the app. The target name, sector and star radius are read
+from the file header.</li>
+</ol>
+<h2 id="features">Features</h2>
+<ul>
+<li>CSV and FITS input (pure-JavaScript FITS reader), NaN / quality-flag
+cleaning</li>
+<li>Gap-aware robust detrending (local quadratic or biweight), one-sided
+outlier clipping</li>
+<li>Box Least Squares search (~8,000 periods, uniform in frequency) with
+SDE and peak refinement</li>
+<li>Trapezoid transit fit, planet radius and size class</li>
+<li>Vetting: red-noise SNR, SDE, transit count, single-event, odd/even,
+secondary eclipse, duration, radius</li>
+<li>Multi-planet search (mask and repeat, stops at harmonics)</li>
+<li>7 interactive plots, HTML/PDF report, JSON and CSV export</li>
+<li>7 simulated demo stars with known answers, including a fake planet
+(eclipsing binary) and a no-planet control</li>
+</ul>
+<h2 id="project-structure">Project structure</h2>
+<pre><code>index.html            the app
+css/style.css         styling
+js/util.js            statistics, random numbers
+js/simulate.js        synthetic TESS-like light curves + demo catalogue
+js/ingest.js          CSV / FITS reading and cleaning
+js/preprocess.js      normalising, detrending, clipping
+js/bls.js             Box Least Squares period search
+js/vetting.js         transit fit, radius, false-positive tests, verdict
+js/pipeline.js        runs all stages, multi-planet loop, timing
+js/plot.js            interactive canvas plots
+js/report.js          exportable HTML report
+js/app.js             user interface controller
+tests/                automated tests (browser + Node), FITS writer, sample generator
+data/                 sample CSV and FITS files
+docs/                 SRS, design + UML, project plan (Scrum, WBS, PERT/CPM, Gantt, COCOMO, risks), test plan</code></pre>
+<h2 id="documentation">Documentation</h2>
+<p>Open <code>docs/README.html</code> for all project documents in one
+page, or read the Markdown files in <code>docs/</code>.</p>
+<h1 id="software-requirements-specification-srs">1. Software
+Requirements Specification (SRS)</h1>
+<p><strong>Project:</strong> ExoTransit – Exoplanet Transit Detection
+&amp; Vetting Pipeline <strong>Version:</strong> 1.0 (IEEE
+830-style)</p>
+<h2 id="introduction">1.1 Introduction</h2>
+<h3 id="purpose">Purpose</h3>
+<p>This document specifies the requirements for ExoTransit, a tool that
+analyses a star’s brightness over time (a <em>light curve</em>) to
+detect periodic dips caused by orbiting planets, estimate the planet’s
+size, and reject common false alarms.</p>
+<h3 id="scope">Scope</h3>
+<p>ExoTransit runs entirely in a web browser with no installation or
+internet connection. It reads light curves from NASA TESS/Kepler FITS
+files or CSV text files, removes stellar variability, searches for
+periodic transits with the Box Least Squares (BLS) algorithm, vets each
+signal, and produces an exportable report. It includes a simulator with
+known answers for demonstration and testing.</p>
+<p>Out of scope: confirming planets (needs radial-velocity follow-up),
+downloading data from online archives inside the app, and target pixel
+file (image) analysis.</p>
+<h3 id="definitions">Definitions</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Light curve</td>
+<td>Brightness of a star versus time</td>
+</tr>
+<tr>
+<td>Transit</td>
+<td>Dip in brightness as a planet passes in front of its star</td>
+</tr>
+<tr>
+<td>Depth</td>
+<td>Fractional drop in brightness during transit (ppm = parts per
+million)</td>
+</tr>
+<tr>
+<td>BLS</td>
+<td>Box Least Squares periodogram: tests many trial periods for
+box-shaped dips</td>
+</tr>
+<tr>
+<td>SDE</td>
+<td>Signal Detection Efficiency: how far the best BLS peak stands out
+from the rest</td>
+</tr>
+<tr>
+<td>SNR</td>
+<td>Signal-to-noise ratio of the transit</td>
+</tr>
+<tr>
+<td>Eclipsing binary (EB)</td>
+<td>Two stars eclipsing each other; the main false positive</td>
+</tr>
+<tr>
+<td>FITS</td>
+<td>Flexible Image Transport System, the standard astronomy file
+format</td>
+</tr>
+<tr>
+<td>PDCSAP flux</td>
+<td>TESS/Kepler flux with spacecraft systematics already corrected</td>
+</tr>
+</tbody>
+</table>
+<h2 id="overall-description">1.2 Overall description</h2>
+<h3 id="stakeholders-and-user-classes">Stakeholders and user
+classes</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Stakeholder</th>
+<th>Interest</th>
+<th>Priority</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Astronomy / physics students</td>
+<td>Learn how planets are found; analyse public data</td>
+<td>Primary user</td>
+</tr>
+<tr>
+<td>Amateur astronomers &amp; citizen scientists</td>
+<td>Check TESS targets for planet signals</td>
+<td>Primary user</td>
+</tr>
+<tr>
+<td>Faculty / astronomy club coordinators</td>
+<td>Teaching tool, demonstrations</td>
+<td>Secondary user</td>
+</tr>
+</tbody>
+</table>
+<h3 id="operating-environment">Operating environment</h3>
+<p>Any modern browser (Chrome, Edge, Firefox) on Windows, macOS or
+Linux. No server, no installation, works offline. Optional: Node.js 18+
+to run the automated tests from the command line.</p>
+<h3 id="constraints">Constraints</h3>
+<ul>
+<li>No third-party libraries (portable, auditable, nothing to
+install).</li>
+<li>Must handle a full TESS sector at 2-minute cadence (~20,000 points)
+on a student laptop.</li>
+<li>Data stays on the user’s machine (files are read locally, never
+uploaded).</li>
+</ul>
+<h3 id="assumptions">Assumptions</h3>
+<ul>
+<li>Input flux is already corrected for spacecraft systematics (PDCSAP)
+or is a reasonably clean light curve.</li>
+<li>Host star is a main-sequence star unless the user enters another
+radius.</li>
+</ul>
+<h2 id="functional-requirements">1.3 Functional requirements</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>ID</th>
+<th>Requirement</th>
+<th>Priority</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FR-01</td>
+<td>The system shall load light curves from CSV/TXT files with time and
+flux columns, recognising common column names (time, btjd, flux,
+pdcsap_flux, flux_err, quality) and headerless files.</td>
+<td>Must</td>
+</tr>
+<tr>
+<td>FR-02</td>
+<td>The system shall load NASA TESS/Kepler FITS light-curve files
+(binary table extension), preferring PDCSAP flux, and read target name,
+mission, sector and stellar radius from the header.</td>
+<td>Must</td>
+</tr>
+<tr>
+<td>FR-03</td>
+<td>The system shall remove invalid (NaN) and quality-flagged cadences,
+sort data by time, and show a clear error message for unusable
+files.</td>
+<td>Must</td>
+</tr>
+<tr>
+<td>FR-04</td>
+<td>The system shall detrend stellar variability with a gap-aware robust
+sliding filter (user-selectable window and method) and clip upward
+outliers.</td>
+<td>Must</td>
+</tr>
+<tr>
+<td>FR-05</td>
+<td>The system shall search for periodic transits with BLS over a
+user-defined period range and report period, mid-transit time, depth,
+duration, SNR and SDE.</td>
+<td>Must</td>
+</tr>
+<tr>
+<td>FR-06</td>
+<td>The system shall fit a trapezoid transit model to estimate depth,
+duration and transit shape.</td>
+<td>Should</td>
+</tr>
+<tr>
+<td>FR-07</td>
+<td>The system shall estimate planet radius (Earth and Jupiter radii)
+from depth and stellar radius, and classify the planet size.</td>
+<td>Must</td>
+</tr>
+<tr>
+<td>FR-08</td>
+<td>The system shall vet each signal: SNR, SDE, number of transits,
+single-event dominance, odd/even depth, secondary eclipse, duration and
+radius plausibility, and give a verdict (planet candidate / eclipsing
+binary / inconclusive / no signal).</td>
+<td>Must</td>
+</tr>
+<tr>
+<td>FR-09</td>
+<td>The system shall search for additional planets by masking found
+transits and repeating the search, stopping at harmonics of earlier
+signals.</td>
+<td>Should</td>
+</tr>
+<tr>
+<td>FR-10</td>
+<td>The system shall display interactive plots (raw + trend, detrended,
+periodogram, folded transit, odd/even, secondary eclipse, per-transit
+depths) with zoom and hover read-outs.</td>
+<td>Must</td>
+</tr>
+<tr>
+<td>FR-11</td>
+<td>The system shall export a report (HTML / printable PDF), results
+(JSON) and detrended data (CSV).</td>
+<td>Must</td>
+</tr>
+<tr>
+<td>FR-12</td>
+<td>The system shall provide simulated demo targets with known answers
+and show whether each injected signal was recovered.</td>
+<td>Should</td>
+</tr>
+</tbody>
+</table>
+<h2 id="non-functional-requirements">1.4 Non-functional
+requirements</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>ID</th>
+<th>Category</th>
+<th>Requirement</th>
+<th>Verified by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NFR-01</td>
+<td>Performance</td>
+<td>A 20,000-point light curve shall be fully analysed in under 15 s on
+a typical laptop; a 10-minute-cadence sector in under 3 s.</td>
+<td>PT-01, ST-01..07 timings</td>
+</tr>
+<tr>
+<td>NFR-02</td>
+<td>Responsiveness</td>
+<td>The interface shall stay responsive and show progress during
+analysis.</td>
+<td>Manual test MT-03</td>
+</tr>
+<tr>
+<td>NFR-03</td>
+<td>Accuracy</td>
+<td>Recovered periods shall be within 0.1% of the true period for
+detected planets in the demo set.</td>
+<td>ST-01..07</td>
+</tr>
+<tr>
+<td>NFR-04</td>
+<td>Reliability</td>
+<td>Transits ≥1200 ppm in 500 ppm-noise data shall be recovered ≥90% of
+the time; no planet candidate shall be reported for the no-planet
+control.</td>
+<td>Injection-recovery, ST-05</td>
+</tr>
+<tr>
+<td>NFR-05</td>
+<td>Reproducibility</td>
+<td>Identical input and settings shall give identical results; the
+report records all settings.</td>
+<td>UT-02</td>
+</tr>
+<tr>
+<td>NFR-06</td>
+<td>Portability</td>
+<td>Runs offline in Chrome/Edge/Firefox with no installation.</td>
+<td>Manual test MT-01</td>
+</tr>
+<tr>
+<td>NFR-07</td>
+<td>Usability</td>
+<td>A first-time user can analyse a demo target in under 1 minute, with
+plain-language verdicts.</td>
+<td>Usability test MT-04</td>
+</tr>
+<tr>
+<td>NFR-08</td>
+<td>Maintainability</td>
+<td>Code is split into single-responsibility modules with documented
+functions and ≥ 1 automated test per functional requirement.</td>
+<td>Code review, traceability matrix</td>
+</tr>
+<tr>
+<td>NFR-09</td>
+<td>Security &amp; privacy</td>
+<td>User files are processed locally only; untrusted file text is
+escaped before display.</td>
+<td>Code review</td>
+</tr>
+</tbody>
+</table>
+<h2 id="use-cases">1.5 Use cases</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>UC</th>
+<th>Actor</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>UC-1 Load demo target</td>
+<td>Student</td>
+<td>Selects a simulated star; raw light curve is previewed.</td>
+</tr>
+<tr>
+<td>UC-2 Upload light curve</td>
+<td>Student / amateur</td>
+<td>Drops a CSV or FITS file; system validates and previews it, or
+explains the error.</td>
+</tr>
+<tr>
+<td>UC-3 Configure analysis</td>
+<td>Student</td>
+<td>Adjusts detrend window, period range, thresholds, star radius.</td>
+</tr>
+<tr>
+<td>UC-4 Run pipeline</td>
+<td>Student</td>
+<td>Starts analysis; sees progress and per-stage log.</td>
+</tr>
+<tr>
+<td>UC-5 Inspect candidate</td>
+<td>Student</td>
+<td>Switches between signals, zooms plots, reads vetting checklist.</td>
+</tr>
+<tr>
+<td>UC-6 Export report</td>
+<td>Student / faculty</td>
+<td>Downloads HTML/PDF report, JSON results or detrended CSV.</td>
+</tr>
+<tr>
+<td>UC-7 Run test suite</td>
+<td>Developer / reviewer</td>
+<td>Opens the test page or runs
+<code>node tests/run_tests.js</code>.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>UC-4 Run pipeline – main flow</strong> 1. User presses
+<em>Run pipeline</em>. 2. System validates settings (FR-03); if invalid,
+shows the problem and stops. 3. System cleans the data, detrends it and
+logs the noise level (FR-03, FR-04). 4. System runs BLS, refines the
+peak and vets the signal (FR-05 to FR-08). 5. System masks the found
+transits and repeats until no significant signal or the maximum count
+(FR-09). 6. System displays the verdict, metrics, plots and checklist
+(FR-10).</p>
+<p><strong>Alternative flows:</strong> 2a invalid parameters → message,
+no run. 3a fewer than 100 valid points → error. 5a next peak is a
+harmonic of an earlier signal → search stops and the log says why.</p>
+<h1 id="system-design">2. System Design</h1>
+<h2 id="architecture">2.1 Architecture</h2>
+<p>ExoTransit uses a <strong>layered pipeline architecture</strong>.
+Each stage is a separate module with one job, so each can be tested on
+its own and swapped out (for example, a different search algorithm).</p>
+<pre><code>┌──────────────────────────── Presentation layer ────────────────────────────┐
+│  index.html + css/style.css   app.js (UI controller)   plot.js   report.js  │
+└──────────────────────────────────────┬──────────────────────────────────────┘
+                                       │ calls
+┌──────────────────────────── Application layer ─────────────────────────────┐
+│                     pipeline.js  (orchestration, timing, truth check)       │
+└───────┬──────────────┬───────────────┬──────────────┬───────────────────────┘
+        │              │               │              │
+┌───────▼──────┐ ┌─────▼───────┐ ┌─────▼──────┐ ┌─────▼───────┐   Domain layer
+│  ingest.js   │ │preprocess.js│ │   bls.js   │ │ vetting.js  │
+│ CSV, FITS,   │ │ normalise,  │ │ BLS search,│ │ fit, radius,│
+│ cleaning     │ │ detrend,clip│ │ SDE, refine│ │ FP tests    │
+└──────────────┘ └─────────────┘ └────────────┘ └─────────────┘
+┌──────────────────────────── Support layer ─────────────────────────────────┐
+│        util.js (stats, RNG)          simulate.js (synthetic light curves)   │
+└────────────────────────────────────────────────────────────────────────────┘</code></pre>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Module</th>
+<th>Responsibility</th>
+<th>Main functions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>util.js</code></td>
+<td>Robust statistics, seeded random numbers</td>
+<td><code>median</code>, <code>mad</code>, <code>cdpp</code>,
+<code>rng</code>, <code>phaseOf</code></td>
+</tr>
+<tr>
+<td><code>simulate.js</code></td>
+<td>Realistic TESS-like data with known answers</td>
+<td><code>generate</code>, <code>loadTarget</code>,
+<code>CATALOGUE</code></td>
+</tr>
+<tr>
+<td><code>ingest.js</code></td>
+<td>Read CSV and FITS, clean data</td>
+<td><code>parseCSV</code>, <code>parseFITS</code>, <code>clean</code>,
+<code>fromFile</code></td>
+</tr>
+<tr>
+<td><code>preprocess.js</code></td>
+<td>Normalise, detrend, clip</td>
+<td><code>run</code>, <code>biweightTrend</code>,
+<code>segments</code></td>
+</tr>
+<tr>
+<td><code>bls.js</code></td>
+<td>Period search</td>
+<td><code>search</code>, <code>evalPeriod</code></td>
+</tr>
+<tr>
+<td><code>vetting.js</code></td>
+<td>Characterise and vet a signal</td>
+<td><code>vet</code>, <code>fitTrapezoid</code>, <code>fold</code>,
+<code>classify</code></td>
+</tr>
+<tr>
+<td><code>pipeline.js</code></td>
+<td>Run all stages, multi-planet loop</td>
+<td><code>run</code>, <code>maskTransits</code>,
+<code>compareTruth</code></td>
+</tr>
+<tr>
+<td><code>plot.js</code></td>
+<td>Interactive canvas charts</td>
+<td><code>Plot.setData</code>, <code>zoomTo</code>,
+<code>toPNG</code></td>
+</tr>
+<tr>
+<td><code>report.js</code></td>
+<td>Standalone HTML report</td>
+<td><code>build</code></td>
+</tr>
+<tr>
+<td><code>app.js</code></td>
+<td>UI events and rendering</td>
+<td><code>run</code>, <code>render</code>, <code>export*</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="data-flow-diagram-level-1">2.2 Data flow diagram (Level 1)</h2>
+<pre><code> [User] --file/demo--&gt; (1.0 Ingest &amp; clean) --clean LC--&gt; (2.0 Detrend &amp; clip) --flat LC--&gt; (3.0 BLS search)
+                                 |                                                         |
+                          error message                                         best peak + periodogram
+                                 v                                                         v
+                              [User] &lt;--plots, verdict-- (5.0 Display &amp; export) &lt;--candidate-- (4.0 Vet &amp; characterise)
+                                                                  |                        ^
+                                                       report / JSON / CSV           mask transits, repeat (3.0)</code></pre>
+<h2 id="uml-diagrams">2.3 UML diagrams</h2>
+<p>Diagrams are written in Mermaid. Paste them into https://mermaid.live
+(or a Mermaid-enabled Markdown viewer) to render and export them as
+images for the report.</p>
+<h3 id="use-case-diagram">Use case diagram</h3>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode mermaid"><code class="sourceCode mermaid"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">flowchart</span> <span class="cn">LR</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">student</span>([<span class="vs">Student / Amateur astronomer</span>])</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">dev</span>([<span class="vs">Developer / Reviewer</span>])</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="kw">subgraph</span> <span class="dt">ExoTransit</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    <span class="dt">UC1</span>((<span class="vs">Load demo target</span>))</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    <span class="dt">UC2</span>((<span class="vs">Upload CSV/FITS</span>))</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    <span class="dt">UC3</span>((<span class="vs">Configure analysis</span>))</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    <span class="dt">UC4</span>((<span class="vs">Run pipeline</span>))</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>    <span class="dt">UC5</span>((<span class="vs">Inspect candidate</span>))</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>    <span class="dt">UC6</span>((<span class="vs">Export report</span>))</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>    <span class="dt">UC7</span>((<span class="vs">Run test suite</span>))</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>  <span class="kw">end</span></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>  <span class="dt">student</span> <span class="pp">---</span> <span class="dt">UC1</span> <span class="kw">&amp; </span><span class="dt">UC2</span> <span class="kw">&amp; </span><span class="dt">UC3</span> <span class="kw">&amp; </span><span class="dt">UC4</span> <span class="kw">&amp; </span><span class="dt">UC5</span> <span class="kw">&amp; </span><span class="dt">UC6</span></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>  <span class="dt">dev</span> <span class="pp">---</span> <span class="dt">UC7</span></span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>  <span class="dt">UC4</span> <span class="pp">-.</span> <span class="vs">includes </span><span class="pp">.-&gt;</span> <span class="dt">V</span>((<span class="vs">Vet signal</span>))</span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>  <span class="dt">UC2</span> <span class="pp">-.</span> <span class="vs">extends </span><span class="pp">.-&gt;</span> <span class="dt">E</span>((<span class="vs">Show file error</span>))</span></code></pre></div>
+<h3 id="class-diagram">Class diagram</h3>
+<div class="sourceCode" id="cb6"><pre
+class="sourceCode mermaid"><code class="sourceCode mermaid"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">classDiagram</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="kw">class</span><span class="dt"> LightCurve {</span> <span class="kw">+</span>time[] +flux[] +flux_err[] +quality[] +meta <span class="dt">}</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="kw">class</span><span class="dt"> CleanLightCurve {</span> <span class="kw">+</span>report: kept, nan, flagged <span class="dt">}</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>  <span class="kw">class</span><span class="dt"> Preprocessed {</span> <span class="kw">+</span>trend[] +flat[] +keep[] +noise +baseline +run(lc, params) <span class="dt">}</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>  <span class="kw">class</span><span class="dt"> BLSResult {</span> <span class="kw">+</span>periods[] +power[] +sde[] +best +SDE +search(t, f, e, params) <span class="dt">}</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>  <span class="kw">class</span><span class="dt"> Candidate {</span> <span class="kw">+</span>period +t0 +depth +duration +snr +SDE +rEarth +sizeClass +verdict +checks[] <span class="dt">}</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>  <span class="kw">class</span><span class="dt"> TrapezoidFit {</span> <span class="kw">+</span>depth +T14 +tau +shape <span class="dt">}</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>  <span class="kw">class</span><span class="dt"> VettingCheck {</span> <span class="kw">+</span>name +pass +severity +detail <span class="dt">}</span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>  <span class="kw">class</span><span class="dt"> Pipeline {</span> <span class="kw">+</span>run(lc, params, hooks) +maskTransits() +compareTruth() <span class="dt">}</span></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>  <span class="kw">class</span><span class="dt"> Plot {</span> <span class="kw">+</span>setData(series) +zoomTo(a,b) +reset() +toPNG() <span class="dt">}</span></span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>  <span class="kw">class</span><span class="dt"> App {</span> <span class="kw">+</span>loadDemo() +loadFile() +run() +render() +exportReport() <span class="dt">}</span></span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>  <span class="dt">LightCurve</span> <span class="pp">&lt;|--</span> <span class="dt">CleanLightCurve</span></span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>  <span class="dt">Pipeline</span> <span class="pp">..&gt;</span> <span class="dt">CleanLightCurve</span> :<span class="vs"> creates</span></span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>  <span class="dt">Pipeline</span> <span class="pp">..&gt;</span> <span class="dt">Preprocessed</span> :<span class="vs"> creates</span></span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>  <span class="dt">Pipeline</span> <span class="pp">..&gt;</span> <span class="dt">BLSResult</span> :<span class="vs"> uses</span></span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>  <span class="dt">Pipeline</span> <span class="st">&quot;1&quot;</span> <span class="pp">o--</span> <span class="st">&quot;</span><span class="sc">*</span><span class="st">&quot;</span> <span class="dt">Candidate</span> <span class="at">:</span> produces</span>
+<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a>  <span class="dt">Candidate</span> <span class="pp">*--</span> <span class="dt">TrapezoidFit</span></span>
+<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a>  <span class="dt">Candidate</span> <span class="pp">*--</span> <span class="st">&quot;8&quot;</span> <span class="dt">VettingCheck</span></span>
+<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a>  <span class="dt">App</span> <span class="pp">--&gt;</span> <span class="dt">Pipeline</span></span>
+<span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a>  <span class="dt">App</span> <span class="pp">--&gt;</span> <span class="st">&quot;7&quot;</span> <span class="dt">Plot</span></span></code></pre></div>
+<h3 id="sequence-diagram-run-pipeline">Sequence diagram: Run
+pipeline</h3>
+<div class="sourceCode" id="cb7"><pre
+class="sourceCode mermaid"><code class="sourceCode mermaid"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="kw">sequenceDiagram</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">actor U as User</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  <span class="kw">participant</span><span class="vs"> A</span><span class="kw"> as </span><span class="vs">App</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>  <span class="kw">participant</span><span class="vs"> P</span><span class="kw"> as </span><span class="vs">Pipeline</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>  <span class="kw">participant</span><span class="vs"> I</span><span class="kw"> as </span><span class="vs">Ingest</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>  <span class="kw">participant</span><span class="vs"> D</span><span class="kw"> as </span><span class="vs">Preprocess</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>  <span class="kw">participant</span><span class="vs"> B</span><span class="kw"> as </span><span class="vs">BLS</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>  <span class="kw">participant</span><span class="vs"> V</span><span class="kw"> as </span><span class="vs">Vetting</span></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>  <span class="dt">U</span><span class="pp">-&gt;&gt;</span><span class="dt">A</span><span class="at">:</span><span class="vs"> click &quot;Run pipeline&quot;</span></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>  <span class="dt">A</span><span class="pp">-&gt;&gt;</span><span class="dt">A</span><span class="at">:</span><span class="vs"> validate parameters</span></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>  <span class="dt">A</span><span class="pp">-&gt;&gt;</span><span class="dt">P</span><span class="at">:</span><span class="vs"> run(rawLC, params, hooks)</span></span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>  <span class="dt">P</span><span class="pp">-&gt;&gt;</span><span class="dt">I</span><span class="at">:</span><span class="vs"> clean(rawLC)</span></span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>  <span class="dt">I</span><span class="pp">--&gt;&gt;</span><span class="dt">P</span><span class="at">:</span><span class="vs"> clean LC + report</span></span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>  <span class="dt">P</span><span class="pp">-&gt;&gt;</span><span class="dt">D</span><span class="at">:</span><span class="vs"> run(cleanLC, params)</span></span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>  <span class="dt">D</span><span class="pp">--&gt;&gt;</span><span class="dt">P</span><span class="at">:</span><span class="vs"> detrended flux, noise</span></span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>  <span class="kw">loop</span><span class="vs"> for each signal (max N)</span></span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>    <span class="dt">P</span><span class="pp">-&gt;&gt;</span><span class="dt">B</span><span class="at">:</span><span class="vs"> search(time, flux, err, grid)</span></span>
+<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>    <span class="dt">B</span><span class="pp">--&gt;&gt;</span><span class="dt">A</span><span class="at">:</span><span class="vs"> onProgress(%)</span></span>
+<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a>    <span class="dt">B</span><span class="pp">--&gt;&gt;</span><span class="dt">P</span><span class="at">:</span><span class="vs"> best peak, periodogram, SDE</span></span>
+<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a>    <span class="dt">P</span><span class="pp">-&gt;&gt;</span><span class="dt">V</span><span class="at">:</span><span class="vs"> vet(data, peak)</span></span>
+<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a>    <span class="dt">V</span><span class="pp">--&gt;&gt;</span><span class="dt">P</span><span class="at">:</span><span class="vs"> candidate + checks + verdict</span></span>
+<span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a>    <span class="kw">alt</span><span class="vs"> no significant signal or harmonic</span></span>
+<span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a>      <span class="dt">P</span><span class="pp">--&gt;&gt;</span><span class="dt">P</span><span class="at">:</span><span class="vs"> stop loop</span></span>
+<span id="cb7-24"><a href="#cb7-24" aria-hidden="true" tabindex="-1"></a>    <span class="kw">else</span></span>
+<span id="cb7-25"><a href="#cb7-25" aria-hidden="true" tabindex="-1"></a>      <span class="dt">P</span><span class="pp">-&gt;&gt;</span><span class="dt">P</span><span class="at">:</span><span class="vs"> mask transits</span></span>
+<span id="cb7-26"><a href="#cb7-26" aria-hidden="true" tabindex="-1"></a>    <span class="kw">end</span></span>
+<span id="cb7-27"><a href="#cb7-27" aria-hidden="true" tabindex="-1"></a>  <span class="kw">end</span></span>
+<span id="cb7-28"><a href="#cb7-28" aria-hidden="true" tabindex="-1"></a>  <span class="dt">P</span><span class="pp">--&gt;&gt;</span><span class="dt">A</span><span class="at">:</span><span class="vs"> result (candidates, log, truth)</span></span>
+<span id="cb7-29"><a href="#cb7-29" aria-hidden="true" tabindex="-1"></a>  <span class="dt">A</span><span class="pp">--&gt;&gt;</span><span class="dt">U</span><span class="at">:</span><span class="vs"> verdict, metrics, plots</span></span></code></pre></div>
+<h3 id="activity-diagram-vetting-decision">Activity diagram: Vetting
+decision</h3>
+<div class="sourceCode" id="cb8"><pre
+class="sourceCode mermaid"><code class="sourceCode mermaid"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="kw">flowchart</span> <span class="cn">TD</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">S</span>([<span class="vs">BLS peak</span>]) <span class="pp">--&gt;</span> <span class="dt">F</span>[<span class="vs">Fit trapezoid, count transits, red-noise SNR</span>]</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">F</span> <span class="pp">--&gt;</span> <span class="dt">Q1</span>{<span class="vs">SNR ≥ 7.1 and SDE ≥ 7?</span>}</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">Q1</span> <span class="pp">--</span> <span class="vs">no </span><span class="pp">--&gt;</span> <span class="dt">N</span>[<span class="vs">No significant signal</span>]</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">Q1</span> <span class="pp">--</span> <span class="vs">yes </span><span class="pp">--&gt;</span> <span class="dt">Q2</span>{<span class="vs">Odd/even differ ≥4σ, or big secondary eclipse, or radius &gt; 2.2 R_Jup?</span>}</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>  <span class="dt">Q2</span> <span class="pp">--</span> <span class="vs">yes </span><span class="pp">--&gt;</span> <span class="dt">EB</span>[<span class="vs">Likely eclipsing binary</span>]</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>  <span class="dt">Q2</span> <span class="pp">--</span> <span class="vs">no </span><span class="pp">--&gt;</span> <span class="dt">Q3</span>{<span class="vs">≥2 transits and no single event dominates?</span>}</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>  <span class="dt">Q3</span> <span class="pp">--</span> <span class="vs">no </span><span class="pp">--&gt;</span> <span class="dt">IN</span>[<span class="vs">Inconclusive: single event</span>]</span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>  <span class="dt">Q3</span> <span class="pp">--</span> <span class="vs">yes </span><span class="pp">--&gt;</span> <span class="dt">PC</span>[<span class="vs">Planet candidate</span>]</span></code></pre></div>
+<h2 id="key-algorithms">2.4 Key algorithms</h2>
+<p><strong>Detrending.</strong> For points spaced along the light curve,
+fit a quadratic to the flux within ±window/2 days by weighted least
+squares, then re-weight with Tukey’s biweight (points far below the fit,
+such as transits, get zero weight) and refit 6 times. Evaluate on a
+stride and interpolate for speed. Data gaps over 0.5 d split the curve
+into segments so the fit never bridges a gap.</p>
+<p><strong>BLS.</strong> For each trial period P on a grid uniform in
+frequency (default 8,000 periods), fold the data, bin it in phase, and
+slide windows of several durations. With weights w = 1/σ²,
+mean-subtracted flux y, total weight W, in-window weight r and sum s =
+Σw·y: power Δχ² = s²·W / (r·(W−r)), depth = −s·W/(r·(W−r)). The
+periodogram is detrended with a running median and converted to SDE; the
+best peak is refined on a 20× finer local grid.</p>
+<p><strong>Vetting.</strong> Red-noise-aware SNR = depth /
+σ(duration-binned flux) × √(transits). Odd/even test compares mean
+depths of alternate transits. Secondary-eclipse test measures the depth
+at phase 0.5; a dip &gt; 3σ and &gt; 10% of the primary depth means a
+self-luminous companion (star). Radius Rp = √depth × R★.</p>
+<h2 id="user-interface-design">2.5 User interface design</h2>
+<p>Left panel follows the workflow (1 Load → 2 Settings → Run → Log).
+The main area shows the verdict first, key numbers as cards, then plots
+from overview (whole light curve) to detail (folded transit, vetting
+plots), then exports. Colour is consistent per signal across all plots.
+Verdicts use plain language with an explanation.</p>
+<h1 id="project-management-plan">3. Project Management Plan</h1>
+<blockquote>
+<p>Replace “Member A–D” with your team’s names. Dates assume a 6-week
+project; shift them to your calendar.</p>
+</blockquote>
+<h2 id="process-model-scrum-agile">3.1 Process model: Scrum (Agile)</h2>
+<p><strong>Why Scrum and not Waterfall?</strong> The science side has
+real uncertainty: we could not know in advance which detrending method
+keeps shallow transits, or which vetting thresholds avoid rejecting real
+planets. Short sprints let us build a working slice, test it on known
+answers, and adjust. Waterfall would have frozen those choices before we
+had evidence.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Scrum element</th>
+<th>How we used it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Product owner</td>
+<td>Member A (keeps the backlog in priority order)</td>
+</tr>
+<tr>
+<td>Scrum master</td>
+<td>Member B (runs stand-ups, removes blockers)</td>
+</tr>
+<tr>
+<td>Sprint length</td>
+<td>2 weeks, 3 sprints</td>
+</tr>
+<tr>
+<td>Ceremonies</td>
+<td>Planning (start), 10-min stand-up (3×/week), review + demo,
+retrospective</td>
+</tr>
+<tr>
+<td>Definition of done</td>
+<td>Code reviewed, automated test added and passing, works in Chrome and
+Edge, documented</td>
+</tr>
+</tbody>
+</table>
+<h2 id="product-backlog-and-sprints">3.2 Product backlog and
+sprints</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Sprint</th>
+<th>Goal</th>
+<th>User stories (story points)</th>
+<th>Outcome</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 (wk 1–2)</td>
+<td>“See the data”</td>
+<td>Load CSV (3), load FITS (5), clean data (2), plot raw curve with
+zoom (5), simulator with demo targets (5)</td>
+<td>20 pts: demo targets and real files load and plot</td>
+</tr>
+<tr>
+<td>2 (wk 3–4)</td>
+<td>“Find the planet”</td>
+<td>Detrending (5), BLS search + progress bar (8), folded plot (3),
+radius + size class (2), periodogram plot (3)</td>
+<td>21 pts: hot Jupiter and sub-Neptune recovered</td>
+</tr>
+<tr>
+<td>3 (wk 5–6)</td>
+<td>“Trust the answer”</td>
+<td>Vetting checks (8), multi-planet search (5), reports/exports (5),
+test suite + injection-recovery (5), docs (3)</td>
+<td>26 pts: all 20 automated tests pass</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Example user stories (with acceptance criteria)</strong> -
+<em>As a student, I want to drop a TESS FITS file so that I can analyse
+a real star.</em> AC: PDCSAP flux and target name read; NaNs and flagged
+points removed; error shown for wrong files. - <em>As a student, I want
+to know if a dip could be two stars eclipsing so that I don’t claim a
+fake planet.</em> AC: the EB demo is labelled “Likely eclipsing binary”
+with the reason shown. - <em>As a developer, I want to run all tests
+with one command so that I can check the software works.</em> AC:
+<code>node tests/run_tests.js</code> prints PASS/FAIL per test and a
+total.</p>
+<p><strong>Sprint 2 retrospective (example):</strong> the spotted-star
+demo failed because the plain biweight filter could not follow fast
+variability (noise rose to 1,700 ppm). Action: added a robust
+local-quadratic detrender as the default. Noise dropped to ~550 ppm and
+the planet was recovered. This is documented in the risk register
+(R2).</p>
+<h2 id="work-breakdown-structure-wbs">3.3 Work breakdown structure
+(WBS)</h2>
+<pre><code>1 ExoTransit
+├── 1.1 Project management: planning, sprint ceremonies, status reports
+├── 1.2 Requirements: stakeholder interviews, SRS, use cases
+├── 1.3 Design: architecture, UML, UI wireframes
+├── 1.4 Implementation
+│   ├── 1.4.1 Data ingest (CSV, FITS, cleaning)
+│   ├── 1.4.2 Simulator and demo catalogue
+│   ├── 1.4.3 Detrending
+│   ├── 1.4.4 BLS search
+│   ├── 1.4.5 Vetting and characterisation
+│   ├── 1.4.6 Pipeline orchestration and multi-planet loop
+│   ├── 1.4.7 UI, interactive plots
+│   └── 1.4.8 Reports and exports
+├── 1.5 Testing: unit, system, performance, injection-recovery, usability
+└── 1.6 Deployment &amp; closure: documentation, demo, final report</code></pre>
+<h2 id="schedule-pert-cpm">3.4 Schedule: PERT / CPM</h2>
+<p>Durations in working days; te = (o + 4m + p) / 6.</p>
+<table>
+<colgroup>
+<col style="width: 8%" />
+<col style="width: 8%" />
+<col style="width: 8%" />
+<col style="width: 8%" />
+<col style="width: 8%" />
+<col style="width: 8%" />
+<col style="width: 8%" />
+<col style="width: 8%" />
+<col style="width: 8%" />
+<col style="width: 8%" />
+<col style="width: 8%" />
+<col style="width: 8%" />
+</colgroup>
+<thead>
+<tr>
+<th>ID</th>
+<th>Activity</th>
+<th>Depends on</th>
+<th>o</th>
+<th>m</th>
+<th>p</th>
+<th>te</th>
+<th>ES</th>
+<th>EF</th>
+<th>LS</th>
+<th>LF</th>
+<th>Slack</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>Requirements &amp; research</td>
+<td>–</td>
+<td>3</td>
+<td>5</td>
+<td>8</td>
+<td>5.2</td>
+<td>0</td>
+<td>5.2</td>
+<td>0</td>
+<td>5.2</td>
+<td><strong>0</strong></td>
+</tr>
+<tr>
+<td>B</td>
+<td>Data ingest</td>
+<td>A</td>
+<td>2</td>
+<td>3</td>
+<td>5</td>
+<td>3.2</td>
+<td>5.2</td>
+<td>8.3</td>
+<td>5.2</td>
+<td>8.3</td>
+<td><strong>0</strong></td>
+</tr>
+<tr>
+<td>C</td>
+<td>UI shell &amp; plotting</td>
+<td>A</td>
+<td>3</td>
+<td>5</td>
+<td>8</td>
+<td>5.2</td>
+<td>5.2</td>
+<td>10.3</td>
+<td>19.0</td>
+<td>24.2</td>
+<td>13.8</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Detrending</td>
+<td>B</td>
+<td>3</td>
+<td>4</td>
+<td>7</td>
+<td>4.3</td>
+<td>8.3</td>
+<td>12.7</td>
+<td>8.3</td>
+<td>12.7</td>
+<td><strong>0</strong></td>
+</tr>
+<tr>
+<td>E</td>
+<td>BLS search</td>
+<td>D</td>
+<td>4</td>
+<td>6</td>
+<td>10</td>
+<td>6.3</td>
+<td>12.7</td>
+<td>19.0</td>
+<td>12.7</td>
+<td>19.0</td>
+<td><strong>0</strong></td>
+</tr>
+<tr>
+<td>F</td>
+<td>Vetting &amp; characterisation</td>
+<td>E</td>
+<td>3</td>
+<td>5</td>
+<td>8</td>
+<td>5.2</td>
+<td>19.0</td>
+<td>24.2</td>
+<td>19.0</td>
+<td>24.2</td>
+<td><strong>0</strong></td>
+</tr>
+<tr>
+<td>G</td>
+<td>Integration &amp; reports</td>
+<td>C, F</td>
+<td>2</td>
+<td>3</td>
+<td>5</td>
+<td>3.2</td>
+<td>24.2</td>
+<td>27.3</td>
+<td>24.2</td>
+<td>27.3</td>
+<td><strong>0</strong></td>
+</tr>
+<tr>
+<td>H</td>
+<td>Testing &amp; injection-recovery</td>
+<td>G</td>
+<td>3</td>
+<td>4</td>
+<td>6</td>
+<td>4.2</td>
+<td>27.3</td>
+<td>31.5</td>
+<td>27.3</td>
+<td>31.5</td>
+<td><strong>0</strong></td>
+</tr>
+<tr>
+<td>I</td>
+<td>Documentation</td>
+<td>A</td>
+<td>4</td>
+<td>6</td>
+<td>9</td>
+<td>6.2</td>
+<td>5.2</td>
+<td>11.3</td>
+<td>25.3</td>
+<td>31.5</td>
+<td>20.2</td>
+</tr>
+<tr>
+<td>J</td>
+<td>Final review &amp; demo</td>
+<td>H, I</td>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+<td>2.0</td>
+<td>31.5</td>
+<td>33.5</td>
+<td>31.5</td>
+<td>33.5</td>
+<td><strong>0</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Critical path: A → B → D → E → F → G → H → J = 33.5 working
+days (≈ 6.7 weeks).</strong> Any delay in detrending, BLS or vetting
+delays the whole project, so the strongest programmers were put on
+those. UI (C) and documentation (I) have slack and were run in
+parallel.</p>
+<p>Variance on the critical path = Σ((p−o)/6)² ≈ 3.69 days², σ ≈ 1.92
+days. Probability of finishing within 36 days: z = (36 − 33.5)/1.92 ≈
+1.30 → about <strong>90%</strong>.</p>
+<h3 id="gantt-chart-weeks">Gantt chart (weeks)</h3>
+<table>
+<thead>
+<tr>
+<th>Activity</th>
+<th>W1</th>
+<th>W2</th>
+<th>W3</th>
+<th>W4</th>
+<th>W5</th>
+<th>W6</th>
+<th>W7</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A Requirements</td>
+<td>███</td>
+<td>█</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>B Ingest</td>
+<td></td>
+<td>███</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>C UI &amp; plots</td>
+<td></td>
+<td>███</td>
+<td>██</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>D Detrending</td>
+<td></td>
+<td></td>
+<td>████</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>E BLS search</td>
+<td></td>
+<td></td>
+<td>█</td>
+<td>████</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>F Vetting</td>
+<td></td>
+<td></td>
+<td></td>
+<td>█</td>
+<td>████</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>G Integration</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>███</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>H Testing</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>████</td>
+<td></td>
+</tr>
+<tr>
+<td>I Documentation</td>
+<td></td>
+<td>██</td>
+<td>█</td>
+<td></td>
+<td>██</td>
+<td>██</td>
+<td></td>
+</tr>
+<tr>
+<td>J Review &amp; demo</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>█</td>
+<td>█</td>
+</tr>
+</tbody>
+</table>
+<h2 id="effort-and-cost-estimation-cocomo">3.5 Effort and cost
+estimation (COCOMO)</h2>
+<p>Measured size of delivered code (non-blank lines): application 2,075
+LOC + tests 384 LOC = <strong>2.46 KLOC</strong>.</p>
+<p><strong>Basic COCOMO, organic mode</strong> (small team, familiar
+environment): - Effort E = 2.4 × (2.46)^1.05 = <strong>6.2
+person-months</strong> - Development time D = 2.5 × (6.2)^0.38 =
+<strong>5.0 months</strong> - Average staff = E / D ≈ <strong>1.2
+people</strong></p>
+<p><strong>Discussion.</strong> The real project took a 4-person team
+about 6 weeks part-time (≈ 4 × 1.5 months × 0.35 FTE ≈ 2.1
+person-months). COCOMO’s 1981 calibration over-estimates for small
+modern projects because we used high-level tooling, no third-party
+integration and heavy code reuse of well-known algorithms. Intermediate
+COCOMO with effort multipliers for high analyst capability (0.86), use
+of modern tools (0.91) and high product complexity (1.15) gives E ≈ 6.2
+× 0.86 × 0.91 × 1.15 ≈ 5.6 PM, still above the actual effort, which is
+normal for student-scale projects.</p>
+<p><strong>Cost (indicative):</strong> 2.1 actual person-months ×
+₹35,000 (junior developer month) ≈ <strong>₹73,500</strong>.
+Infrastructure cost: ₹0 (runs in the browser, no server, open data).</p>
+<h2 id="risk-register">3.6 Risk register</h2>
+<table style="width:99%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr>
+<th>ID</th>
+<th>Risk</th>
+<th>Prob.</th>
+<th>Impact</th>
+<th>Score</th>
+<th>Mitigation</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R1</td>
+<td>Team lacks astrophysics background</td>
+<td>H</td>
+<td>M</td>
+<td>6</td>
+<td>Literature study in sprint 1; simulator with known answers to check
+our understanding</td>
+<td>Closed</td>
+</tr>
+<tr>
+<td>R2</td>
+<td>Detrending erases or distorts transits</td>
+<td>M</td>
+<td>H</td>
+<td>6</td>
+<td>Window ≥ 3× transit duration; robust weights; unit test UT-07 checks
+depth is kept</td>
+<td>Mitigated (local-quadratic method added in sprint 2)</td>
+</tr>
+<tr>
+<td>R3</td>
+<td>False positives from eclipsing binaries</td>
+<td>H</td>
+<td>H</td>
+<td>9</td>
+<td>Odd/even and secondary-eclipse tests; EB demo target as regression
+test ST-04</td>
+<td>Mitigated</td>
+</tr>
+<tr>
+<td>R4</td>
+<td>Over-strict vetting rejects real planets</td>
+<td>M</td>
+<td>H</td>
+<td>6</td>
+<td>Injection-recovery runs; odd/even threshold raised from 3σ to 4σ
+after false rejections</td>
+<td>Mitigated</td>
+</tr>
+<tr>
+<td>R5</td>
+<td>Analysis too slow on 2-min cadence data</td>
+<td>M</td>
+<td>M</td>
+<td>4</td>
+<td>Phase-binned BLS, strided detrending, async chunks with progress
+bar; PT-01</td>
+<td>Mitigated (~1 s)</td>
+</tr>
+<tr>
+<td>R6</td>
+<td>Real FITS files differ from test files</td>
+<td>M</td>
+<td>M</td>
+<td>4</td>
+<td>Generic BINTABLE reader using header column definitions; CSV
+fallback</td>
+<td>Open: test on more MAST files</td>
+</tr>
+<tr>
+<td>R7</td>
+<td>No internet in lab / dependency breakage</td>
+<td>L</td>
+<td>H</td>
+<td>3</td>
+<td>Zero external libraries, works from file:// offline</td>
+<td>Closed</td>
+</tr>
+<tr>
+<td>R8</td>
+<td>Team member unavailable</td>
+<td>M</td>
+<td>M</td>
+<td>4</td>
+<td>Pair programming on critical-path modules; documented code; shared
+repository</td>
+<td>Monitored</td>
+</tr>
+</tbody>
+</table>
+<p>Probability/Impact: L=1, M=2, H=3; Score = P × I.</p>
+<h2 id="team-roles-raci">3.7 Team roles (RACI)</h2>
+<table>
+<thead>
+<tr>
+<th>Activity</th>
+<th>Member A</th>
+<th>Member B</th>
+<th>Member C</th>
+<th>Member D</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Requirements &amp; SRS</td>
+<td>A</td>
+<td>R</td>
+<td>C</td>
+<td>C</td>
+</tr>
+<tr>
+<td>Ingest &amp; simulator</td>
+<td>C</td>
+<td>R</td>
+<td>I</td>
+<td>A</td>
+</tr>
+<tr>
+<td>Detrending &amp; BLS</td>
+<td>R</td>
+<td>C</td>
+<td>A</td>
+<td>I</td>
+</tr>
+<tr>
+<td>Vetting</td>
+<td>A</td>
+<td>I</td>
+<td>R</td>
+<td>C</td>
+</tr>
+<tr>
+<td>UI &amp; plots</td>
+<td>I</td>
+<td>C</td>
+<td>C</td>
+<td>R/A</td>
+</tr>
+<tr>
+<td>Testing</td>
+<td>C</td>
+<td>A</td>
+<td>R</td>
+<td>R</td>
+</tr>
+<tr>
+<td>Documentation &amp; report</td>
+<td>R</td>
+<td>C</td>
+<td>C</td>
+<td>A</td>
+</tr>
+</tbody>
+</table>
+<p>R = Responsible, A = Accountable, C = Consulted, I = Informed.</p>
+<h2 id="configuration-management">3.8 Configuration management</h2>
+<ul>
+<li>Git repository; <code>main</code> is always runnable; features
+developed on branches and merged after review.</li>
+<li>Every merge must keep <code>node tests/run_tests.js</code> at 100%
+passing.</li>
+<li>Version tags at each sprint review (v0.1, v0.2, v1.0).</li>
+</ul>
+<h1 id="test-plan-and-results">4. Test Plan and Results</h1>
+<h2 id="strategy">4.1 Strategy</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Level</th>
+<th>What</th>
+<th>How</th>
+<th>Tool</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unit (UT)</td>
+<td>Single functions: statistics, parsers, detrending, BLS, fit,
+vetting</td>
+<td>Automated, known inputs → expected outputs</td>
+<td><code>tests/tests.js</code></td>
+</tr>
+<tr>
+<td>System (ST)</td>
+<td>Whole pipeline on each demo star with a known answer</td>
+<td>Automated end-to-end</td>
+<td><code>tests/tests.js</code></td>
+</tr>
+<tr>
+<td>Performance (PT)</td>
+<td>Speed on a full 2-minute-cadence sector</td>
+<td>Automated timing</td>
+<td><code>tests/tests.js</code></td>
+</tr>
+<tr>
+<td>Validation</td>
+<td>Detection completeness (injection-recovery)</td>
+<td>Automated experiment</td>
+<td><code>tests/tests.html</code>, <code>--ir</code></td>
+</tr>
+<tr>
+<td>Manual (MT)</td>
+<td>Browsers, offline use, usability, error handling</td>
+<td>Checklist</td>
+<td>People</td>
+</tr>
+</tbody>
+</table>
+<p>Run automated tests either by opening <code>tests/tests.html</code>
+and pressing <strong>Run all tests</strong>, or from a terminal:</p>
+<pre><code>node tests/run_tests.js        # unit + system + performance
+node tests/run_tests.js --ir   # also the injection-recovery experiment</code></pre>
+<p><strong>Test data.</strong> The simulator
+(<code>js/simulate.js</code>) creates TESS-like light curves with
+limb-darkened transits, star-spot variability, white and correlated
+noise, a mid-sector data gap, thermal ramps and cosmic-ray spikes. Every
+simulated star has a recorded true answer, so results can be checked
+objectively. This is the same “injection-recovery” method NASA’s Kepler
+and TESS teams use to measure pipeline completeness.</p>
+<p><strong>Entry criteria:</strong> module builds, code reviewed.
+<strong>Exit criteria:</strong> 100% of automated tests pass; no open
+high-severity defect; manual checklist complete.</p>
+<h2 id="test-cases-and-results">4.2 Test cases and results</h2>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>ID</th>
+<th>Requirement</th>
+<th>Test</th>
+<th>Expected</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>UT-01</td>
+<td>FR-04</td>
+<td>Median and MAD</td>
+<td>Correct values, MAD ignores outlier</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>UT-02</td>
+<td>NFR-05</td>
+<td>Simulator reproducibility</td>
+<td>Same seed gives identical data</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>UT-03</td>
+<td>FR-01</td>
+<td>CSV with comments, aliases (<code>PDCSAP_FLUX</code>), whitespace
+format</td>
+<td>All parsed correctly</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>UT-04</td>
+<td>FR-03</td>
+<td>CSV without time/flux columns</td>
+<td>Helpful error message</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>UT-05</td>
+<td>FR-02</td>
+<td>TESS-style FITS (float64 time, float32 flux, int32 quality, header
+keywords)</td>
+<td>Columns and metadata decoded, PDCSAP chosen over SAP</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>UT-06</td>
+<td>FR-03</td>
+<td>Cleaning</td>
+<td>NaN and flagged rows removed, time sorted</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>UT-07</td>
+<td>FR-04</td>
+<td>1% sinusoidal variability + 2000 ppm transit</td>
+<td>Residual &lt; 100 ppm (got ~21), depth ≥ 1700 ppm kept (got
+~1984)</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>UT-08</td>
+<td>FR-04</td>
+<td>Gap detection</td>
+<td>3 segments</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>UT-09</td>
+<td>FR-05</td>
+<td>BLS on 1000 ppm box transit, P = 4.2 d</td>
+<td>Period within 0.004 d, SDE &gt; 9</td>
+<td>PASS (P = 4.2007, SDE 21)</td>
+</tr>
+<tr>
+<td>UT-10</td>
+<td>FR-06</td>
+<td>Trapezoid fit, noiseless</td>
+<td>Depth ±300 ppm, duration ±0.3 h</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>UT-11</td>
+<td>FR-07</td>
+<td>Size classes; Earth–Sun transit duration</td>
+<td>Correct classes; 13 h</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>UT-12</td>
+<td>FR-08</td>
+<td>Alternating-depth eclipses</td>
+<td>Verdict “eclipsing binary”</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>ST-01</td>
+<td>FR-05..10</td>
+<td>Hot Jupiter</td>
+<td>1 planet candidate, P error &lt; 0.1%</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>ST-02</td>
+<td>FR-05..10</td>
+<td>Sub-Neptune (~1000 ppm)</td>
+<td>1 planet candidate</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>ST-03</td>
+<td>FR-09</td>
+<td>Two-planet system</td>
+<td>2 planet candidates, both periods correct</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>ST-04</td>
+<td>FR-08</td>
+<td>Eclipsing binary</td>
+<td>Rejected as false positive</td>
+<td>PASS (odd/even 136σ)</td>
+</tr>
+<tr>
+<td>ST-05</td>
+<td>NFR-04</td>
+<td>No-planet control star</td>
+<td>No significant signal</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>ST-06</td>
+<td>FR-04</td>
+<td>Fast-rotating spotted star (1.5% spots)</td>
+<td>Planet recovered after detrending</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>ST-07</td>
+<td>FR-05</td>
+<td>Super-Earth (~330 ppm)</td>
+<td>1 planet candidate</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>PT-01</td>
+<td>NFR-01</td>
+<td>18,925-point (2-min cadence) light curve</td>
+<td>&lt; 15 s</td>
+<td>PASS (~1 s)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Summary: 20 / 20 automated tests passed.</strong></p>
+<h3 id="manual-tests">Manual tests</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>ID</th>
+<th>Requirement</th>
+<th>Procedure</th>
+<th>Expected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MT-01</td>
+<td>NFR-06</td>
+<td>Open <code>index.html</code> by double-click in Chrome, Edge and
+Firefox with Wi-Fi off</td>
+<td>App loads and runs</td>
+</tr>
+<tr>
+<td>MT-02</td>
+<td>FR-01/02</td>
+<td>Drop <code>data/sample_hot_jupiter.csv</code> and
+<code>data/sample_two_planets_lc.fits</code></td>
+<td>Data info shown, pipeline finds 1 and 2 planets</td>
+</tr>
+<tr>
+<td>MT-03</td>
+<td>NFR-02</td>
+<td>Run with “Fine (16k)” grid</td>
+<td>Progress bar moves; page stays responsive</td>
+</tr>
+<tr>
+<td>MT-04</td>
+<td>NFR-07</td>
+<td>Give the app to a classmate with no instructions</td>
+<td>Runs a demo and explains the verdict in &lt; 1 minute</td>
+</tr>
+<tr>
+<td>MT-05</td>
+<td>FR-03</td>
+<td>Drop an image or an empty CSV</td>
+<td>Red error message, app keeps working</td>
+</tr>
+<tr>
+<td>MT-06</td>
+<td>FR-11</td>
+<td>Click every export button</td>
+<td>HTML report, PDF print view, JSON and CSV download and open</td>
+</tr>
+<tr>
+<td>MT-07</td>
+<td>FR-10</td>
+<td>Drag-zoom, wheel-zoom, double-click reset, hover on each plot</td>
+<td>Behaves as described</td>
+</tr>
+</tbody>
+</table>
+<h2 id="requirements-traceability-matrix">4.3 Requirements traceability
+matrix</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Requirement</th>
+<th>Design element</th>
+<th>Code</th>
+<th>Tests</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FR-01 CSV input</td>
+<td>Ingest module</td>
+<td><code>ingest.parseCSV</code></td>
+<td>UT-03, MT-02</td>
+</tr>
+<tr>
+<td>FR-02 FITS input</td>
+<td>Ingest module</td>
+<td><code>ingest.parseFITS</code></td>
+<td>UT-05, MT-02</td>
+</tr>
+<tr>
+<td>FR-03 Cleaning &amp; errors</td>
+<td>Ingest module</td>
+<td><code>ingest.clean</code></td>
+<td>UT-04, UT-06, MT-05</td>
+</tr>
+<tr>
+<td>FR-04 Detrending</td>
+<td>Preprocess module</td>
+<td><code>preprocess.run</code>, <code>biweightTrend</code></td>
+<td>UT-01, UT-07, UT-08, ST-06</td>
+</tr>
+<tr>
+<td>FR-05 BLS search</td>
+<td>BLS module</td>
+<td><code>bls.search</code></td>
+<td>UT-09, ST-01..07</td>
+</tr>
+<tr>
+<td>FR-06 Transit fit</td>
+<td>Vetting module</td>
+<td><code>vetting.fitTrapezoid</code></td>
+<td>UT-10</td>
+</tr>
+<tr>
+<td>FR-07 Radius &amp; class</td>
+<td>Vetting module</td>
+<td><code>vetting.classify</code>, <code>vet</code></td>
+<td>UT-11</td>
+</tr>
+<tr>
+<td>FR-08 Vetting</td>
+<td>Vetting module</td>
+<td><code>vetting.vet</code></td>
+<td>UT-12, ST-04, ST-05</td>
+</tr>
+<tr>
+<td>FR-09 Multi-planet</td>
+<td>Pipeline module</td>
+<td><code>pipeline.run</code>, <code>maskTransits</code></td>
+<td>ST-03</td>
+</tr>
+<tr>
+<td>FR-10 Plots</td>
+<td>Plot + App</td>
+<td><code>Plot</code>, <code>app.render</code></td>
+<td>MT-07</td>
+</tr>
+<tr>
+<td>FR-11 Exports</td>
+<td>Report + App</td>
+<td><code>report.build</code>, <code>export*</code></td>
+<td>MT-06</td>
+</tr>
+<tr>
+<td>FR-12 Demo targets</td>
+<td>Simulator</td>
+<td><code>sim.CATALOGUE</code></td>
+<td>UT-02, ST-01..07</td>
+</tr>
+<tr>
+<td>NFR-01 Performance</td>
+<td>Binned BLS, strided detrend</td>
+<td><code>bls.evalPeriod</code></td>
+<td>PT-01</td>
+</tr>
+<tr>
+<td>NFR-04 Reliability</td>
+<td>Vetting thresholds</td>
+<td><code>vetting.vet</code></td>
+<td>Injection-recovery, ST-05</td>
+</tr>
+</tbody>
+</table>
+<h2 id="injection-recovery-results-validation">4.4 Injection-recovery
+results (validation)</h2>
+<p>Transits of known period and depth injected into simulated variable
+stars with 500 ppm noise per 10-minute cadence (2 trials per cell).
+“Recovered” = correct period (±1%) <strong>and</strong> labelled planet
+candidate.</p>
+<table>
+<thead>
+<tr>
+<th>Period  Depth</th>
+<th>150 ppm</th>
+<th>300 ppm</th>
+<th>600 ppm</th>
+<th>1200 ppm</th>
+<th>2400 ppm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.5 d</td>
+<td>0%</td>
+<td>100%</td>
+<td>100%</td>
+<td>100%</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>3 d</td>
+<td>0%</td>
+<td>0%</td>
+<td>100%</td>
+<td>100%</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>6 d</td>
+<td>0%</td>
+<td>0%</td>
+<td>50%</td>
+<td>100%</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>10 d</td>
+<td>0%</td>
+<td>0%</td>
+<td>0%</td>
+<td>100%</td>
+<td>100%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Interpretation.</strong> Sensitivity falls for shallow,
+long-period planets because fewer transits fit in one 27-day sector, so
+there is less signal to add up. That matches theory (SNR ∝ depth ×
+√(number of transits)). Transits ≥ 1200 ppm were recovered every time,
+meeting NFR-04.</p>
+<h2 id="defects-found-and-fixed-examples">4.5 Defects found and fixed
+(examples)</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>ID</th>
+<th>Found by</th>
+<th>Description</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D-01</td>
+<td>ST-06</td>
+<td>Spotted star: noise 1,700 ppm after detrending, planet missed</td>
+<td>Added robust local-quadratic detrender (default)</td>
+</tr>
+<tr>
+<td>D-02</td>
+<td>Injection-recovery</td>
+<td>Real planets rejected as binaries (odd/even 3σ from leftover red
+noise)</td>
+<td>Odd/even error includes red noise; threshold 4σ and &gt;15% depth
+difference</td>
+</tr>
+<tr>
+<td>D-03</td>
+<td>ST-04</td>
+<td>After an EB, residual wiggles reported as extra “planets”</td>
+<td>Mask 1.5× duration; stop search at harmonics of earlier signals</td>
+</tr>
+<tr>
+<td>D-04</td>
+<td>ST-01</td>
+<td>Hot Jupiter labelled a binary: odd/even differed by 3.7σ but only 5%
+(8,835 vs 8,398 ppm)</td>
+<td>Odd/even test now also needs a &gt;15% depth difference; secondary
+test likewise needs &gt;10% of primary depth</td>
+</tr>
+</tbody>
+</table>
+</body>
+</html>
